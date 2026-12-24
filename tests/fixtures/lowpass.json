@@ -1,0 +1,60 @@
+{
+ "fetched_at": "2026-12-24T15:27:05Z",
+ "repo": {
+  "full_name": "JoelDin/lowpass",
+  "description": "Fly a jet low and fast through an endless procedural canyon: dodge falling rocks, thread bridges, skim the water. Three.js. Web, Windows, macOS, Linux.",
+  "homepage": "https://joeldin.github.io/lowpass/",
+  "language": "JavaScript",
+  "topics": [
+   "arcade",
+   "electron",
+   "endless-runner",
+   "flight",
+   "game",
+   "indie-game",
+   "javascript",
+   "procedural-generation",
+   "threejs",
+   "webgl"
+  ],
+  "license": "MIT",
+  "stars": 0,
+  "created_at": "2026-12-23T11:27:04Z",
+  "pushed_at": "2026-12-23T14:17:31Z"
+ },
+ "readme": "<div align=\"center\">\n\n# LOWPASS\n\n**Fly a jet low and fast through a canyon that never ends.**\nDodge falling rocks, thread bridges and dams, skim the water. The closer you cut it, the more it pays.\n\n[![CI](https://github.com/JoelDin/lowpass/actions/workflows/ci.yml/badge.svg)](https://github.com/JoelDin/lowpass/actions/workflows/ci.yml)\n![Windows · macOS · Linux · Web](https://img.shields.io/badge/Windows%20·%20macOS%20·%20Linux%20·%20Web-ff5b1f?labelColor=121a21)\n![Three.js](https://img.shields.io/badge/Three.js-WebGL%202-f4ecdf?labelColor=121a21)\n![MIT](https://img.shields.io/badge/license-MIT-7cc7b2?labelColor=121a21)\n\n[Español](README.es.md)\n\n<a href=\"docs/trailer.mp4\"><img src=\"docs/trailer.webp\" alt=\"Gameplay: a jet under a road bridge, through a rock tunnel and stone needles in a red canyon, race gates in the jungle, lava walls, cherry blossoms and a night with northern lights\" width=\"800\"></a>\n\n<sub><a href=\"docs/trailer.mp4\">▶ Trailer in full quality (MP4)</a></sub>\n\n<a href=\"https://joeldin.github.io/lowpass/\"><img src=\"https://img.shields.io/badge/▶%20Play%20in%20your%20browser-ff5b1f?style=for-the-badge&labelColor=121a21\" alt=\"Play in your browser\" height=\"46\"></a>\n\n</div>\n\n## Download\n\n| | |\n|---|---|\n| **Windows** | [Installer](https://github.com/JoelDin/lowpass/releases/latest/download/LOWPASS-windows-setup.exe) · [Portable, no install](https://github.com/JoelDin/lowpass/releases/latest/download/LOWPASS-windows-portable.exe) |\n| **macOS** | [Apple Silicon](https://github.com/JoelDin/lowpass/releases/latest/download/LOWPASS-macos-arm64.dmg) · [Intel](https://github.com/JoelDin/lowpass/releases/latest/download/LOWPASS-macos-x64.dmg) |\n| **Linux** | [AppImage](https://github.com/JoelDin/lowpass/releases/latest/download/LOWPASS-linux.AppImage) · [.deb](https://github.com/JoelDin/lowpass/releases/latest/download/LOWPASS-linux.deb) · [.rpm](https://github.com/JoelDin/lowpass/releases/latest/download/LOWPASS-linux.rpm) |\n\nThe game works offline and is not signed with a paid certificate, so the first time your system will ask:\n\n- **Windows**: \"Windows protected your PC\" → *More info* → *Run anyway*.\n- **macOS**: open it once, then *System Settings → Privacy & Security → Open Anyway*.\n- **Linux AppImage**: `chmod +x LOWPASS-linux.AppImage && ./LOWPASS-linux.AppImage`. If Ubuntu 24.04 or newer blocks its sandbox, use the `.deb`.\n\n## How it plays\n\nThe stick points the nose: bank hard across the canyon, or push over into a steep dive and trade height for\nspeed. Let go and the jet settles back along the river. Dive at the water and it pulls out into a skim instead of\ncrashing. That leaves your head free for the fun part.\n\n- **Close is good.** Near misses, bridges, wall rides and skims raise a multiplier up to ×12 and refill your boost.\n- **Low is good.** Fly above the rim and the radar sees you. Then comes the missile.\n- **Rocks warn you.** Dust on the wall, a ring of light where it will land. There is always a way through.\n- **Barrel rolls** dash sideways, and shrug off rocks and missiles.\n\n| Mode | |\n|---|---|\n| **Endless** | As far as you can. It never stops getting faster. |\n| **Time Rush** | Every gate buys seconds. The centre buys more. |\n| **Rockfall** | The mountains come down and you have one hull point. |\n| **Daily Canyon** | One canyon a day, the same for everybody. |\n| **Zen** | No damage, no clock, no radar. |\n\n### Seven landscapes, endless canyon\n\nThe canyon is generated as you fly, from a seed, and moves through seven regions:\nalpine morning, red canyon, emerald karst, blossom valley, glacier fjord, ember rift and aurora night.\n\n<img src=\"docs/biomes.jpg\" alt=\"Six of the seven regions: alpine, desert, blossom, volcanic, night and jungle\" width=\"800\">\n\n### Eight jets\n\nNamed after winds, each with its own handling and three or four liveries. Two are yours from the start, the rest you\nearn with score, distance or coins.\n\n<img src=\"docs/jets.jpg\" alt=\"Brisa, Levante, Galerna, Tramontana, Siroco, Ostro, Calima and Solano\" width=\"800\">\n\n## Controls\n\n| | Keyboard | Mouse | Gamepad |\n|---|---|---|---|\n| Steer | <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrows | move | left stick |\n| Boost | <kbd>Space</kbd> or <kbd>Shift</kbd> | left button | <kbd>A</kbd> or right trigger |\n| Barrel roll | <kbd>Q</kbd> <kbd>E</kbd>, or double tap left/right | right button | bumpers |\n| Camera | <kbd>C</kbd> | | <kbd>Y</kbd> |\n| Restart · Pause · Mute · Fullscreen | <kbd>R</kbd> · <kbd>Esc</kbd> · <kbd>M</kbd> · <kbd>F</kbd> | | Start |\n\nUp climbs by default; you can invert it in Settings, along with sensitivity, quality, units, screen shake and\nlanguage (English and Spanish). On a phone there are touch controls: hold it sideways and the\npicture follows, even with the auto-rotation switched off.\n\n## Run it from source\n\nYou need [Node.js](https://nodejs.org) 22 or newer.\n\n```bash\ngit clone https://github.com/JoelDin/lowpass.git\ncd lowpass\nnpm install\nnpm run dev      # in the browser\nnpm start        # as a desktop app\nnpm test\nnpm run dist     # installers for your system, in release/\n```\n\n## Under the hood\n\nThere are no asset files. Every mountain, jet, livery, texture, sound effect and piece of music is generated by code\nin this repository, even the typeface.\n\n- **One function shapes the world.** Terrain, collisions, obstacles and plants all read\n  [`canyon.js`](src/world/canyon.js), so what you see is what you hit.\n- **Obstacles are written like music**, in phrases of tension and rest, and tests fly a jet-sized box through every\n  opening to prove it can be done.\n- **A bot plays the game.** `tools/playtest.mjs` flies every mode faster than real time and reports crashes, scores\n  and slow frames.\n- More in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).\n\nInspired by the closeness of *Superflight*, the flow of *Race the Sun* and the swagger of *Star Fox*.\n\n## License\n\n[MIT](LICENSE)\n",
+ "releases": [
+  "v1.1.0",
+  "v1.0.0"
+ ],
+ "tree": [
+  ".github",
+  ".github/workflows",
+  ".github/workflows/ci.yml",
+  ".github/workflows/pages.yml",
+  ".github/workflows/release.yml",
+  ".gitignore",
+  "LICENSE",
+  "README.es.md",
+  "README.md",
+  "dev",
+  "docs",
+  "docs/ARCHITECTURE.md",
+  "docs/biomes.jpg",
+  "docs/jets.jpg",
+  "docs/trailer.mp4",
+  "docs/trailer.webp",
+  "electron-builder.yml",
+  "electron",
+  "index.html",
+  "package-lock.json",
+  "package.json",
+  "public",
+  "src",
+  "tests",
+  "tools",
+  "vite.config.js"
+ ],
+ "good_first_issues": 0,
+ "contributors": 1
+}

@@ -1,0 +1,20 @@
+{
+  "repo": {"full_name": "a/b", "description": null, "homepage": null, "language": null, "license": {"spdx_id": "MIT"}, "stargazers_count": 2, "created_at": "2026-01-01T00:00:00Z", "pushed_at": "2026-02-01T00:00:00Z", "topics": ["x"], "permissions": {"admin": true}},
+  "readme": "# Hí 👋",
+  "got": {
+    "releases": [{"tag_name": "v3", "draft": true}, {"tag_name": "v2", "prerelease": true}, {"tag_name": "v1", "draft": false, "prerelease": false}],
+    "tree": {"tree": [{"path": "LICENSE"}, {"path": "src/x.py"}, {"path": ".github/workflows/ci.yml"}, {"path": "docs/a/b.md"}]},
+    "issues": [{"id": 1}, {"id": 2, "pull_request": {}}],
+    "contributors": [{"login": "a"}, {"login": "dependabot[bot]"}]
+  },
+  "now": "2026-12-24T10:11:12Z",
+  "expect": {
+    "fetched_at": "2026-12-24T10:11:12Z",
+    "repo": {"full_name": "a/b", "description": "", "homepage": "", "language": "", "topics": ["x"], "license": "MIT", "stars": 2, "created_at": "2026-01-01T00:00:00Z", "pushed_at": "2026-02-01T00:00:00Z"},
+    "readme": "# Hí 👋",
+    "releases": ["v1"],
+    "tree": ["LICENSE", ".github/workflows/ci.yml", "docs/a/b.md"],
+    "good_first_issues": 1,
+    "contributors": 1
+  }
+}

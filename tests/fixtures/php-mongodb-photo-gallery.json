@@ -1,0 +1,42 @@
+{
+ "fetched_at": "2026-12-24T15:27:11Z",
+ "repo": {
+  "full_name": "JoelDin/php-mongodb-photo-gallery",
+  "description": "Photo-sharing web app in plain PHP (MVC, no framework) with MongoDB: accounts, uploads with GD thumbnails, public/private photos and search. University project.",
+  "homepage": "",
+  "language": "PHP",
+  "topics": [
+   "mongodb",
+   "mvc",
+   "php",
+   "php-gd",
+   "university-project",
+   "web-application"
+  ],
+  "license": "",
+  "stars": 0,
+  "created_at": "2026-12-13T17:50:09Z",
+  "pushed_at": "2026-12-13T17:50:14Z"
+ },
+ "readme": "# PHP + MongoDB Photo Gallery\n\nA photo-sharing web application built with **plain PHP (no framework)** following the\n**MVC pattern**, with **MongoDB** as the database. Users can sign up, upload photos\n(public or private), get thumbnails generated automatically and search the gallery.\n\n> 🎓 **University project.** This was built for the *Server-Side Web Application Development*\n> course. The goal was to build the whole request cycle by hand: front controller, routing,\n> controllers, models, views, sessions, file uploads and image processing, without a framework.\n\n![Gallery](docs/screenshots/gallery.jpg)\n\n| Photo detail | Search |\n|---|---|\n| ![Photo detail](docs/screenshots/photo.jpg) | ![Search results](docs/screenshots/search.jpg) |\n\n## Features\n\n- **User accounts:** sign up with an optional profile photo, log in/out, edit the profile.\n  Passwords are hashed with bcrypt (`password_hash`).\n- **Photo uploads** over AJAX (`fetch` + `FormData`) with drag and drop, live preview and\n  server-side validation (real image check, MIME type, size and dimensions).\n- **Automatic thumbnails** (200×125, aspect ratio kept) and profile avatars made with **PHP GD**.\n- **Public and private photos:** private photos are only visible to their owner.\n- **Search** by title or description, plus an **advanced search** that combines title,\n  description, author and date.\n- **Paginated gallery**, view counter, \"My Photos\" page and photo deletion by the owner.\n- Responsive layout with plain CSS (CSS variables, Grid and Flexbox).\n\n## Tech stack\n\n| Layer | Technology |\n|---|---|\n| Backend | PHP 7.4+ (works on PHP 8.x), no framework |\n| Database | MongoDB + [`mongodb/mongodb`](https://github.com/mongodb/mongo-php-library) library |\n| Image processing | PHP GD extension |\n| Frontend | HTML, CSS, vanilla JavaScript, Font Awesome |\n| Web server | Apache (`mod_rewrite`) or PHP's built-in server |\n\n## Architecture\n\nEvery request goes through a single entry point, `index.php` (**front controller**), which maps the\nURL `/{controller}/{action}` to a controller method:\n\n```\nBrowser ──► index.php (front controller + router)\n                 │   /gallery/upload  →  GalleryController::upload()\n                 ▼\n            Controller ──► Model (PhotoModel / UserModel) ──► MongoDB\n                 │\n                 ▼\n            View (app/views/*.php) rendered inside layouts/template.php\n```\n\n- **Controllers** (`app/controllers`) read the request, check the session and choose a view.\n- **Models** (`app/models`) contain every database query; controllers never talk to MongoDB directly.\n- **Services** (`lib/`) hold reusable logic: input validation and image processing.\n- **Views** (`app/views`) only render data and escape every value with `htmlspecialchars`.\n\n### Project structure\n\n```\n├── index.php                 # Front controller and router\n├── config/db_connection.php  # MongoDB connection (settings via environment variables)\n├── app/\n│   ├── controllers/          # GalleryController, UserController, SearchController\n│   ├── models/               # PhotoModel, UserModel\n│   └── views/                # Page templates + shared layout\n├── lib/\n│   ├── validation_service.php\n│   └── image_processor.php   # Thumbnails and resizing with GD\n├── public/\n│   ├── assets/               # style.css, script.js\n│   ├── images/               # Uploaded photos + thumbnails/ (not versioned)\n│   └── profilesfoto/         # Profile photos + thumbnails/ (not versioned)\n└── init_db.js                # Creates collections and indexes\n```\n\n### Data model\n\nTwo MongoDB collections, created with their indexes by `init_db.js`:\n\n- **`users`**: `login` (unique), `email` (unique), `password` (bcrypt hash), `full_name`,\n  `profile_photo`, `profile_thumbnail`, `registration_date`, `last_login`, `is_active`\n- **`photos`**: `title`, `description`, `filename`, `thumbnail`, `user_id`, `user_login`,\n  `is_public`, `upload_date`, `views`, `likes` (text index on title/description, plus indexes\n  on `user_id`, `is_public` and `upload_date`)\n\n### Routes\n\n| Route | Description |\n|---|---|\n| `GET /` | Public gallery (paginated) |\n| `GET /gallery/view?id=…` | Photo detail |\n| `GET /gallery/upload` · `POST /gallery/processUpload` | Upload form · AJAX upload (JSON) |\n| `GET /gallery/myPhotos` | Photos of the logged-in user |\n| `POST /gallery/delete` | Delete a photo you own (JSON) |\n| `GET /search?q=…&type=title\\|description` | Simple search |\n| `GET /search/advanced` | Advanced search form |\n| `GET /search/ajax?q=…` | Search API used for autocomplete (JSON) |\n| `/user/login`, `/user/register`, `/user/logout`, `/user/profile` | Account pages |\n\n## Running it locally\n\n**Requirements:** PHP 7.4+ with the `gd` and `mongodb` extensions, [Composer](https://getcomposer.org/)\nand a MongoDB server.\n\n```bash\n# 1. Start MongoDB (Docker is the quickest way)\ndocker run -d --name gallery-mongo -p 27017:27017 mongo:8\n\n# 2. Install the PHP MongoDB extension if you don't have it yet\n#    (then add \"extension=mongodb.so\" to php.ini)\npecl install mongodb\n\n# 3. Install the PHP dependencies\ncomposer install\n\n# 4. Create the collections and indexes\ndocker exec -i gallery-mongo mongosh < init_db.js\n\n# 5. Start the app\nphp -S localhost:8000\n```\n\nThen open <http://localhost:8000>, create an account and upload a photo.\n\nThe connection uses `localhost:27017` and the `web_gallery` database by default. You can change\nit with the `MONGODB_HOST`, `MONGODB_PORT`, `MONGODB_DATABASE`, `MONGODB_USERNAME` and\n`MONGODB_PASSWORD` environment variables.\n\n**With Apache:** point the `DocumentRoot` to the project folder and enable `mod_rewrite`. The\nincluded `.htaccess` files send every request to `index.php` and block direct access to\n`app/`, `config/` and `lib/`. The app expects to be served from the root of its (virtual) host.\n\n## Security\n\n- Passwords are stored as bcrypt hashes, and the session ID is regenerated on login.\n- Uploaded files must be real JPEG/PNG/GIF images. They get a random name, and their extension comes\n  from the detected image type, never from the uploaded file name.\n- Search terms are escaped before they go into MongoDB regular expressions.\n- All output in the views is escaped to prevent XSS.\n- Private photos and owner-only actions (delete, edit profile) are checked on the server.\n\n## Changes made after the course\n\nBefore publishing this project I reviewed and tested the code, translated it from Spanish to\nEnglish and fixed several bugs (see the commit history):\n\n- The router broke when the app was served from the web root, and it treated query strings as\n  part of the action name.\n- The Composer autoloader was never loaded.\n- Uploads with an unchecked \"public\" box were saved as public.\n- PHP 8.1+ deprecation notices corrupted the JSON response of the upload endpoint.\n- The advanced search form was not connected to any backend logic.\n- Several pages used CSS classes that were never defined.\n- Added the security fixes listed above: file extension check, regex escaping, server-side\n  validation and session regeneration.\n\n## Known limitations\n\n- There is no CSRF protection on the forms yet.\n- The \"likes\" counter, \"Remember me\" and \"Forgot your password?\" are placeholders in the UI only.\n- There are no automated tests.\n",
+ "releases": [],
+ "tree": [
+  ".gitignore",
+  ".htaccess",
+  "README.md",
+  "app",
+  "composer.json",
+  "config",
+  "docs",
+  "docs/screenshots",
+  "docs/screenshots/gallery.jpg",
+  "docs/screenshots/photo.jpg",
+  "docs/screenshots/search.jpg",
+  "index.php",
+  "init_db.js",
+  "lib",
+  "public"
+ ],
+ "good_first_issues": 0,
+ "contributors": 1
+}
