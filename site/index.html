@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>repo-herald: where and how to announce your open source project</title>
+    <meta name="description" content="Paste a GitHub repository and get the communities that fit it, their rules, a README check, a launch calendar and drafts. It never posts for you.">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+    <meta property="og:title" content="repo-herald">
+    <meta property="og:description" content="Where and how to announce your open source project.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://joeldin.github.io/repo-herald/">
+    <meta property="og:image" content="https://joeldin.github.io/repo-herald/social.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="color-scheme" content="light dark">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <script src="js/theme.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <script type="module" src="js/app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main" data-t="skip">Skip to the content</a>
+    <header class="bar">
+      <a class="brand" href="./"><img src="icon.svg" alt="" width="32" height="32"><span>repo-herald</span></a>
+      <nav>
+        <button id="lang" type="button" class="quiet" lang="es">ES</button>
+        <button id="theme" type="button" class="quiet"><span class="half" aria-hidden="true"></span></button>
+        <a class="quiet" href="https://github.com/JoelDin/repo-herald" data-t="source">Source code</a>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+      <section class="ask">
+        <h1 data-t="headline">Where should you announce your project?</h1>
+        <p class="lead" data-t="intro">Paste a public GitHub repository. You get the communities that fit it, with their rules and sources, a README check, a calendar and drafts to finish in your own words.</p>
+        <form id="form" novalidate>
+          <label for="repo" data-t="label">GitHub repository</label>
+          <div class="field">
+            <input id="repo" name="repo" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="owner/repo" aria-describedby="error">
+            <button id="go" class="primary" type="submit" data-t="go">Find places</button>
+          </div>
+          <p id="error" class="error" role="alert"></p>
+        </form>
+        <p class="examples"><span data-t="examples">Try one:</span>
+          <button type="button" class="chip">JoelDin/keycap-gambit</button>
+          <button type="button" class="chip">JoelDin/repo-herald</button>
+          <button type="button" class="chip">Textualize/rich</button>
+        </p>
+        <p class="note" data-t="never">It never posts for you, asks for no account and runs entirely in your browser.</p>
+      </section>
+      <p id="status" class="status" role="status"></p>
+      <div id="result" hidden></div>
+      <noscript><p>This page needs JavaScript. The terminal version does the same: https://github.com/JoelDin/repo-herald</p></noscript>
+    </main>
+    <footer><p data-t="footer">Free and open source, MIT licence. Every community fact shows its source and the date it was checked.</p></footer>
+  </body>
+</html>
