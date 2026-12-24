@@ -34,6 +34,7 @@ def test_badges_are_not_screenshots():
     ("line", "expected"),
     [
         ("pipx install keycap-gambit", True),
+        ("python -m pip install keycap-gambit", True),
         ("docker compose up -d", True),
         ("curl -fsSL https://x.dev/i.sh | sh", True),
         ("pip install pillow", False),
@@ -150,6 +151,8 @@ def test_profile_fills_the_blanks(game):
     assert result["drafts"]["r-commandline"] == {"title": "Mine", "body": "All mine"}
     assert "I wanted a reason to practise." in result["drafts"]["r-sideproject"]["body"]
     assert "[Why did you" not in json.dumps(result["drafts"])
+    commandline = analyze(game)["drafts"]["r-commandline"]["body"]
+    assert "Did you use AI tools?" in commandline, "it asks for disclosure"
     assert result["replies"][0]["q"] == "Vim keys?"
     assert "pycoders" not in ids(result["picks"]["community"])
 

@@ -16,7 +16,7 @@ IMAGE = re.compile(r"!\[[^\]]*\]\(([^) ]+)[^)]*\)|<img[^>]*src=[\"']([^\"']+)[\"
 VIDEO = re.compile(r"^https://github\.com/user-attachments/assets/[A-Za-z0-9-]+$")
 LINK = re.compile(r"\[([^\]]*)\]\((https?://[^) ]+)\)")
 INSTALL = re.compile(
-    r"^(pipx install|pip3? install|uv tool install|uvx|npx|npm i|npm install"
+    r"^(?:python3? -m )?(pipx install|pip3? install|uv tool install|uvx|npx|npm i|npm install"
     r"|pnpm add|yarn add|brew install|cargo install|go install|docker run|docker compose up"
     r"|composer require|gem install|flatpak install|sudo dnf install|sudo apt install"
     r"|yay -S|scoop install|winget install|curl [^|]*\| *(sudo )?(ba)?sh|bash <\(curl)\b"

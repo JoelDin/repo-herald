@@ -133,6 +133,7 @@
     }
   },
   "missing": {
+    "made": {"en": "[Did you use AI tools? This community wants to know: say how in one line. If you did not, delete this.]"},
     "features": {"en": "[List three things it does today, one per line.]"},
     "why": {"en": "[Why did you build it? One or two sentences, in your own words.]"},
     "audience": {"en": "[Who is it for? Is it finished, or an early version?]"},

@@ -167,7 +167,7 @@ code { font-family: var(--mono); font-size: 0.94em; }
 
 .calendar { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 0.7rem; margin-top: 1.2rem; }
 .calendar li { display: flex; align-items: center; gap: 1rem; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 0.6rem 0.9rem; }
-.calendar time { flex: none; display: grid; text-align: center; width: 5.4rem; border-right: 1px solid var(--line); padding-right: 0.8rem; font-size: 0.82rem; color: var(--soft); }
+.calendar time { flex: none; display: grid; text-align: center; width: 6.9rem; white-space: nowrap; border-right: 1px solid var(--line); padding-right: 0.8rem; font-size: 0.82rem; color: var(--soft); }
 .calendar .day { font: 700 1.6rem/1.1 var(--serif); color: var(--ink); }
 .calendar [data-group="community"] .day { color: var(--azure); }
 

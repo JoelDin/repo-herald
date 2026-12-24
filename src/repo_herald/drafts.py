@@ -67,6 +67,8 @@ def draft(entry: dict, facts: dict, profile: dict, note: str, turn: int = 0) -> 
         body = body[turn % len(body)]
         title = texts["titles"][turn % len(texts["titles"])] or title
     values["note"] = note
+    if entry["ai"] in ("disclose", "reviewed"):
+        body += "\n\n" + texts["missing"]["made"]["en"]
     return {
         "title": own.get("title") or fill(title, values),
         "body": tidy(own.get("body") or fill(body, values)),

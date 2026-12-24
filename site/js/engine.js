@@ -82,7 +82,7 @@ const IMAGE = /!\[[^\]]*\]\(([^) ]+)[^)]*\)|<img[^>]*src=["']([^"']+)["']/gi;
 const VIDEO = /^https:\/\/github\.com\/user-attachments\/assets\/[A-Za-z0-9-]+$/;
 const LINK = /\[([^\]]*)\]\((https?:\/\/[^) ]+)\)/g;
 const INSTALL =
-  /^(pipx install|pip3? install|uv tool install|uvx|npx|npm i|npm install|pnpm add|yarn add|brew install|cargo install|go install|docker run|docker compose up|composer require|gem install|flatpak install|sudo dnf install|sudo apt install|yay -S|scoop install|winget install|curl [^|]*\| *(sudo )?(ba)?sh|bash <\(curl)\b/;
+  /^(?:python3? -m )?(pipx install|pip3? install|uv tool install|uvx|npx|npm i|npm install|pnpm add|yarn add|brew install|cargo install|go install|docker run|docker compose up|composer require|gem install|flatpak install|sudo dnf install|sudo apt install|yay -S|scoop install|winget install|curl [^|]*\| *(sudo )?(ba)?sh|bash <\(curl)\b/;
 const DEMO_WORDS = /demo|try it|play|live|website|open the app|web app/i;
 const FEATURE_HEADING = /feature|highlight|what you get|what it does/i;
 const USAGE_HEADING =
@@ -504,6 +504,7 @@ function draft(entry, facts, profile, note, turn) {
     body = body[turn % body.length];
     title = K.texts.titles[turn % K.texts.titles.length] || title;
   }
+  if (["disclose", "reviewed"].includes(entry.ai)) body += `\n\n${K.texts.missing.made.en}`;
   return {
     title: own.title || fill(title, values),
     body: tidy(own.body || fill(body, values)),

@@ -6,6 +6,7 @@ import argparse
 import json
 import locale
 import os
+import re
 import sys
 from datetime import date, datetime, timezone
 from pathlib import Path
@@ -29,9 +30,11 @@ POLICY_STYLE = {
     "conditions": "yellow",
     "thread": "yellow",
     "ask": "yellow",
-    "unclear": "bright_black",
+    "unclear": "grey54",
     "no": "red",
 }
+# Text for the author to complete, not a Markdown link.
+BLANK = re.compile(r"\[[^\]\n]{15,}\](?!\()")
 PROFILE_KEYS = {
     "name": str,
     "tagline": str,
@@ -196,7 +199,7 @@ def human_size(size: dict) -> str:
 
 
 def bar(score: int) -> Text:
-    color = "green" if score >= 70 else GOLD if score >= 50 else "bright_black"
+    color = "green" if score >= 70 else GOLD if score >= 50 else "grey54"
     return Text.assemble(("█" * round(score / 20)).ljust(5, "░"), f" {score}", style=color)
 
 
@@ -208,7 +211,7 @@ def header(result: dict, ui: dict, lang: str) -> Panel:
     bits.append(ui["day"] if age == 1 else ui["days"].format(n=age))
     body = Group(
         Text(facts["tagline"], style="bold"),
-        Text(" · ".join(b for b in bits if b), style="bright_black"),
+        Text(" · ".join(b for b in bits if b), style="grey54"),
         Text(kinds, style=BLUE),
     )
     return Panel(body, title=f"[bold {GOLD}]{escape(facts['full_name'])}[/]", border_style=GOLD)
@@ -219,16 +222,16 @@ def picks_table(hits: list[dict], title: str, ui: dict, lang: str, narrow: bool)
     entries = {e["id"]: e for e in knowledge()["communities"]}
     table = Table(title=title, title_style=f"bold {GOLD}", title_justify="left", expand=True)
     table.add_column(ui["fit"], width=9, no_wrap=True)
-    table.add_column(ui["place"], ratio=3, overflow="fold")
+    table.add_column(ui["place"], ratio=3 if narrow else 4, overflow="fold")
     table.add_column(ui["size"], width=6, justify="right")
     table.add_column(ui["rules"], ratio=2 if narrow else 4)
     if not narrow:
-        table.add_column(ui["why"], ratio=5, style="bright_black")
+        table.add_column(ui["why"], ratio=5, style="grey54")
     for hit in hits:
         entry = entries[hit["id"]]
         policy = entry["promo"]["policy"]
         place = Text(hit["name"], style=f"bold link {hit['url']}")
-        reasons = Text(" ".join(hit["reasons"]), style="bright_black")
+        reasons = Text(" ".join(hit["reasons"]), style="grey54")
         row = [
             bar(hit["score"]),
             Group(place, reasons) if narrow else place,
@@ -247,7 +250,7 @@ def print_audit(console: Console, result: dict, ui: dict, lang: str) -> None:
     done = [i["title"] for i in audit["items"] if i["state"] == "pass"]
     if not [i for i in pending if i["state"] == "fail"]:
         console.print(f"  [green]{ui['all_good']}[/]")
-    styles = {"high": "bold red", "medium": "yellow", "low": "bright_black"}
+    styles = {"high": "bold red", "medium": "yellow", "low": "grey54"}
     for item in pending:
         mark = "?" if item["state"] == "manual" else "✗"
         label = text("kit", item["priority"], lang)
@@ -258,7 +261,7 @@ def print_audit(console: Console, result: dict, ui: dict, lang: str) -> None:
                 (f"  {label}", styles[item["priority"]]),
             )
         )
-        console.print(Padding(Text(item["fix"], style="bright_black"), (0, 0, 0, 4)))
+        console.print(Padding(Text(item["fix"], style="grey54"), (0, 0, 0, 4)))
     if done:
         console.print(Text("  ✓ " + " · ".join(done), style="green"))
 
@@ -269,7 +272,7 @@ def print_hits_line(console: Console, title: str, hits: list[dict]) -> None:
     console.print(f"\n[bold {GOLD}]{title}[/]")
     for hit in hits:
         reason = " ".join(hit["missing"]) or " ".join(hit["reasons"])
-        console.print(Text.assemble(("  " + hit["name"], "bold"), ("  " + reason, "bright_black")))
+        console.print(Text.assemble(("  " + hit["name"], "bold"), ("  " + reason, "grey54")))
 
 
 def print_report(console: Console, result: dict, ui: dict, lang: str) -> None:
@@ -283,7 +286,7 @@ def print_report(console: Console, result: dict, ui: dict, lang: str) -> None:
     print_hits_line(console, ui["avoid"], picks["avoid"])
     print_audit(console, result, ui, lang)
     repo = result["facts"]["full_name"]
-    console.print(f"\n[bright_black]{ui['sources']}[/]")
+    console.print(f"\n[grey54]{ui['sources']}[/]")
     console.print(f"[{BLUE}]{ui['next'].format(repo=repo)}[/]")
 
 
@@ -359,7 +362,7 @@ def run(args: argparse.Namespace, console: Console, notes: Console) -> None:
             snapshot, origin = github.load(full_name, args.offline, args.refresh)
     if origin != "live":
         key = "stale" if origin == "stale" else "cache"
-        notes.print(f"[bright_black]{ui[key].format(date=snapshot['fetched_at'][:10])}[/]")
+        notes.print(f"[grey54]{ui[key].format(date=snapshot['fetched_at'][:10])}[/]")
         # A saved copy is still planned from today, not from the day it was saved.
         snapshot = {
             **snapshot,
@@ -383,10 +386,10 @@ def run(args: argparse.Namespace, console: Console, notes: Console) -> None:
         console.print(
             f"\n[green]✓[/] {ui['written'].format(count=len(files), path=escape(str(folder)))}"
         )
-        blanks = sum(1 for d in result["drafts"].values() if "[" in d["body"].replace("- [ ]", ""))
+        blanks = sum(1 for d in result["drafts"].values() if BLANK.search(d["body"]))
         if blanks:
             console.print(f"[{GOLD}]! {escape(ui['blanks'].format(count=blanks))}[/]")
-        console.print(f"[bright_black]{ui['never']}[/]")
+        console.print(f"[grey54]{ui['never']}[/]")
         return
 
     live = {}
