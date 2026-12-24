@@ -1,0 +1,38 @@
+{
+  "name": "repo-herald",
+  "tagline": "Finds where and how to announce an open source project: matching communities with their rules, a README check, drafts and a calendar",
+  "short": "Find where to announce your open source project",
+  "why": "I publish small open source projects and never knew where to show them. Every community has different rules, and breaking one gets your post removed, so I put the rules in one place.",
+  "audience": "Developers who are about to show a project for the first time and do not want to spam. It is a first version with 110 places in it.",
+  "comparison": "Lists of places to promote a project give you the same links for every project. This one reads your repository, picks the places that fit it, shows each rule with its source and date, and tells you where not to post.",
+  "highlights": [
+    "Reads a public repository and ranks the communities, awesome lists and package channels that fit it.",
+    "Shows whether you may post your own work there, with the source and date of every rule.",
+    "Checks your README and repository first, with the exact fix for each point.",
+    "Writes a draft for each place and a calendar with one place per day.",
+    "Never posts, votes or comments. It runs in the browser or in the terminal."
+  ],
+  "install": "pipx install https://github.com/JoelDin/repo-herald/archive/refs/heads/main.zip",
+  "faq": [
+    {
+      "q": "Is this a spam tool?",
+      "a": "No. It cannot post anything. It limits you to one place per day, and tells you which communities do not want project posts."
+    },
+    {
+      "q": "Where does the data come from?",
+      "a": "From the pages listed in sources.json, each with the date it was checked. When I found no source, it says \"unknown\". Corrections are welcome."
+    },
+    {
+      "q": "Does it scrape Reddit?",
+      "a": "No. The data is a curated file. There is an optional mode that uses Reddit's official API with your own credentials."
+    },
+    {
+      "q": "Why does it exist twice, in Python and JavaScript?",
+      "a": "So the web version needs no server. 300 golden cases check that both write exactly the same files."
+    }
+  ],
+  "start": "2027-02-02",
+  "exclude": [
+    "lobsters"
+  ]
+}

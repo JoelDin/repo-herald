@@ -1,0 +1,124 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//repo-herald//EN
+BEGIN:VEVENT
+UID:keycap-gambit-r-commandline@repo-herald
+DTSTAMP:20261224T000000Z
+DTSTART:20270105T140000Z
+DTEND:20270105T143000Z
+SUMMARY:Keycap Gambit: r/commandline
+URL:https://www.reddit.com/r/commandline/
+END:VEVENT
+BEGIN:VEVENT
+UID:keycap-gambit-lemmy-roguelikes@repo-herald
+DTSTAMP:20261224T000000Z
+DTSTART:20270106T170000Z
+DTEND:20270106T173000Z
+SUMMARY:Keycap Gambit: !roguelikes@lemmy.world
+URL:https://lemmy.world/c/roguelikes
+END:VEVENT
+BEGIN:VEVENT
+UID:keycap-gambit-terminal-trove@repo-herald
+DTSTAMP:20261224T000000Z
+DTSTART:20270107T090000Z
+DTEND:20270107T093000Z
+SUMMARY:Keycap Gambit: Terminal Trove
+URL:https://terminaltrove.com/post/
+END:VEVENT
+BEGIN:VEVENT
+UID:keycap-gambit-show-hn@repo-herald
+DTSTAMP:20261224T000000Z
+DTSTART:20270110T170000Z
+DTEND:20270110T173000Z
+SUMMARY:Keycap Gambit: Show HN
+URL:https://news.ycombinator.com/showhn.html
+END:VEVENT
+BEGIN:VEVENT
+UID:keycap-gambit-pycoders@repo-herald
+DTSTAMP:20261224T000000Z
+DTSTART:20270111T090000Z
+DTEND:20270111T093000Z
+SUMMARY:Keycap Gambit: PyCoder's Weekly
+URL:https://pycoders.com/submissions
+END:VEVENT
+BEGIN:VEVENT
+UID:keycap-gambit-r-sideproject@repo-herald
+DTSTAMP:20261224T000000Z
+DTSTART:20270112T140000Z
+DTEND:20270112T143000Z
+SUMMARY:Keycap Gambit: r/SideProject
+URL:https://www.reddit.com/r/SideProject/
+END:VEVENT
+BEGIN:VEVENT
+UID:keycap-gambit-list-ttygames@repo-herald
+DTSTAMP:20261224T000000Z
+DTSTART:20270113T100000Z
+DTEND:20270113T103000Z
+SUMMARY:Keycap Gambit: awesome-ttygames
+URL:https://github.com/ligurio/awesome-ttygames
+END:VEVENT
+BEGIN:VEVENT
+UID:keycap-gambit-list-python-applications@repo-herald
+DTSTAMP:20261224T000000Z
+DTSTART:20270115T100000Z
+DTEND:20270115T103000Z
+SUMMARY:Keycap Gambit: awesome-python-applications
+URL:https://github.com/mahmoud/awesome-python-applications
+END:VEVENT
+BEGIN:VEVENT
+UID:keycap-gambit-r-roguelites@repo-herald
+DTSTAMP:20261224T000000Z
+DTSTART:20270118T140000Z
+DTEND:20270118T143000Z
+SUMMARY:Keycap Gambit: r/roguelites
+URL:https://www.reddit.com/r/roguelites/
+END:VEVENT
+BEGIN:VEVENT
+UID:keycap-gambit-changelog@repo-herald
+DTSTAMP:20261224T000000Z
+DTSTART:20270119T090000Z
+DTEND:20270119T093000Z
+SUMMARY:Keycap Gambit: Changelog News
+URL:https://changelog.com/news/submit
+END:VEVENT
+BEGIN:VEVENT
+UID:keycap-gambit-list-keyboard-typing@repo-herald
+DTSTAMP:20261224T000000Z
+DTSTART:20270120T100000Z
+DTEND:20270120T103000Z
+SUMMARY:Keycap Gambit: Awesome-keyboard-typing
+URL:https://github.com/osufiles/Awesome-keyboard-typing
+END:VEVENT
+BEGIN:VEVENT
+UID:keycap-gambit-r-learntyping@repo-herald
+DTSTAMP:20261224T000000Z
+DTSTART:20270121T140000Z
+DTEND:20270121T143000Z
+SUMMARY:Keycap Gambit: r/learntyping
+URL:https://www.reddit.com/r/learntyping/
+END:VEVENT
+BEGIN:VEVENT
+UID:keycap-gambit-list-cli-apps-in-a-csv@repo-herald
+DTSTAMP:20261224T000000Z
+DTSTART:20270122T100000Z
+DTEND:20270122T103000Z
+SUMMARY:Keycap Gambit: awesome-cli-apps-in-a-csv
+URL:https://github.com/toolleeo/awesome-cli-apps-in-a-csv
+END:VEVENT
+BEGIN:VEVENT
+UID:keycap-gambit-r-coolgithubprojects@repo-herald
+DTSTAMP:20261224T000000Z
+DTSTART:20270125T140000Z
+DTEND:20270125T143000Z
+SUMMARY:Keycap Gambit: r/coolgithubprojects
+URL:https://www.reddit.com/r/coolgithubprojects/
+END:VEVENT
+BEGIN:VEVENT
+UID:keycap-gambit-list-bobeff-open-source-games@repo-herald
+DTSTAMP:20261224T000000Z
+DTSTART:20270126T100000Z
+DTEND:20270126T103000Z
+SUMMARY:Keycap Gambit: open-source-games
+URL:https://github.com/bobeff/open-source-games
+END:VEVENT
+END:VCALENDAR

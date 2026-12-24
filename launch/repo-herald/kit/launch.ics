@@ -1,0 +1,108 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//repo-herald//EN
+BEGIN:VEVENT
+UID:repo-herald-pycoders@repo-herald
+DTSTAMP:20261224T000000Z
+DTSTART:20270202T090000Z
+DTEND:20270202T093000Z
+SUMMARY:repo-herald: PyCoder's Weekly
+URL:https://pycoders.com/submissions
+END:VEVENT
+BEGIN:VEVENT
+UID:repo-herald-r-sideproject@repo-herald
+DTSTAMP:20261224T000000Z
+DTSTART:20270203T140000Z
+DTEND:20270203T143000Z
+SUMMARY:repo-herald: r/SideProject
+URL:https://www.reddit.com/r/SideProject/
+END:VEVENT
+BEGIN:VEVENT
+UID:repo-herald-terminal-trove@repo-herald
+DTSTAMP:20261224T000000Z
+DTSTART:20270204T090000Z
+DTEND:20270204T093000Z
+SUMMARY:repo-herald: Terminal Trove
+URL:https://terminaltrove.com/post/
+END:VEVENT
+BEGIN:VEVENT
+UID:repo-herald-show-hn@repo-herald
+DTSTAMP:20261224T000000Z
+DTSTART:20270207T170000Z
+DTEND:20270207T173000Z
+SUMMARY:repo-herald: Show HN
+URL:https://news.ycombinator.com/showhn.html
+END:VEVENT
+BEGIN:VEVENT
+UID:repo-herald-r-commandline@repo-herald
+DTSTAMP:20261224T000000Z
+DTSTART:20270208T140000Z
+DTEND:20270208T143000Z
+SUMMARY:repo-herald: r/commandline
+URL:https://www.reddit.com/r/commandline/
+END:VEVENT
+BEGIN:VEVENT
+UID:repo-herald-changelog@repo-herald
+DTSTAMP:20261224T000000Z
+DTSTART:20270209T090000Z
+DTEND:20270209T093000Z
+SUMMARY:repo-herald: Changelog News
+URL:https://changelog.com/news/submit
+END:VEVENT
+BEGIN:VEVENT
+UID:repo-herald-list-python-applications@repo-herald
+DTSTAMP:20261224T000000Z
+DTSTART:20270210T100000Z
+DTEND:20270210T103000Z
+SUMMARY:repo-herald: awesome-python-applications
+URL:https://github.com/mahmoud/awesome-python-applications
+END:VEVENT
+BEGIN:VEVENT
+UID:repo-herald-r-github@repo-herald
+DTSTAMP:20261224T000000Z
+DTSTART:20270211T140000Z
+DTEND:20270211T143000Z
+SUMMARY:repo-herald: r/github
+URL:https://www.reddit.com/r/github/
+END:VEVENT
+BEGIN:VEVENT
+UID:repo-herald-list-cli-apps-in-a-csv@repo-herald
+DTSTAMP:20261224T000000Z
+DTSTART:20270212T100000Z
+DTEND:20270212T103000Z
+SUMMARY:repo-herald: awesome-cli-apps-in-a-csv
+URL:https://github.com/toolleeo/awesome-cli-apps-in-a-csv
+END:VEVENT
+BEGIN:VEVENT
+UID:repo-herald-r-coolgithubprojects@repo-herald
+DTSTAMP:20261224T000000Z
+DTSTART:20270215T140000Z
+DTEND:20270215T143000Z
+SUMMARY:repo-herald: r/coolgithubprojects
+URL:https://www.reddit.com/r/coolgithubprojects/
+END:VEVENT
+BEGIN:VEVENT
+UID:repo-herald-console-dev@repo-herald
+DTSTAMP:20261224T000000Z
+DTSTART:20270216T090000Z
+DTEND:20270216T093000Z
+SUMMARY:repo-herald: Console
+URL:https://console.dev/selection-criteria
+END:VEVENT
+BEGIN:VEVENT
+UID:repo-herald-list-github@repo-herald
+DTSTAMP:20261224T000000Z
+DTSTART:20270217T100000Z
+DTEND:20270217T103000Z
+SUMMARY:repo-herald: awesome-github
+URL:https://github.com/phillipadsmith/awesome-github
+END:VEVENT
+BEGIN:VEVENT
+UID:repo-herald-r-indiehackers@repo-herald
+DTSTAMP:20261224T000000Z
+DTSTART:20270218T140000Z
+DTEND:20270218T143000Z
+SUMMARY:repo-herald: r/indiehackers
+URL:https://www.reddit.com/r/indiehackers/
+END:VEVENT
+END:VCALENDAR

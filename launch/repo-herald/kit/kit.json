@@ -1,0 +1,672 @@
+{
+  "repo": "JoelDin/repo-herald",
+  "date": "2026-12-24",
+  "audit": {
+    "score": 100,
+    "items": [
+      {
+        "id": "social_preview",
+        "priority": "low",
+        "state": "manual",
+        "title": "Social preview image",
+        "why": "It is the picture shown when someone shares the link. The public API does not tell whether you have one.",
+        "fix": "Check it by hand: Settings, General, Social preview. Upload a 1280 by 640 image."
+      },
+      {
+        "id": "image_top",
+        "priority": "high",
+        "state": "pass",
+        "title": "GIF or screenshot at the top of the README",
+        "why": "Most visitors decide in a few seconds, before reading.",
+        "fix": "Record 10 to 20 seconds of real use (VHS for terminals, a screen recorder for apps), keep it under 5 MB, save it as docs/demo.gif and add this right under the title: ![repo-herald in action](docs/demo.gif)"
+      },
+      {
+        "id": "tagline",
+        "priority": "high",
+        "state": "pass",
+        "title": "One-sentence description",
+        "why": "It is the text shown in search results, link previews and lists.",
+        "fix": "Say what it does and for whom, in 20 to 200 characters: gh repo edit JoelDin/repo-herald --description \"...\""
+      },
+      {
+        "id": "install",
+        "priority": "high",
+        "state": "pass",
+        "title": "One-line install",
+        "why": "Every extra step loses people who were ready to try it.",
+        "fix": "Put one copy-and-paste command in a code block near the top, for example: pipx install repo-herald"
+      },
+      {
+        "id": "license",
+        "priority": "high",
+        "state": "pass",
+        "title": "Open source licence",
+        "why": "Without a licence nobody may legally reuse it, and many lists reject it.",
+        "fix": "Add a LICENSE file: on GitHub, Add file, Create new file, name it LICENSE and choose a template (MIT is the simplest)."
+      },
+      {
+        "id": "topics",
+        "priority": "high",
+        "state": "pass",
+        "title": "At least 5 topics",
+        "why": "Topics are how people browse GitHub, and they feed this tool too.",
+        "fix": "Add more topics, for example: gh repo edit JoelDin/repo-herald --add-topic devtools,linter,command-line,command-line-tool"
+      },
+      {
+        "id": "homepage",
+        "priority": "medium",
+        "state": "pass",
+        "title": "Website field",
+        "why": "It is the first link next to the code, visible on every page of the repository.",
+        "fix": "Point it to a demo, the documentation or the package page: gh repo edit JoelDin/repo-herald --homepage \"https://...\""
+      },
+      {
+        "id": "release",
+        "priority": "medium",
+        "state": "pass",
+        "title": "A published release",
+        "why": "It shows the project is ready to use, and packagers need a fixed version.",
+        "fix": "Tag and publish one: gh release create v1.0.0 --repo JoelDin/repo-herald --generate-notes"
+      },
+      {
+        "id": "usage",
+        "priority": "medium",
+        "state": "pass",
+        "title": "Usage section with examples",
+        "why": "People want to see the first real command or step.",
+        "fix": "Add a \"Usage\" heading with two or three real examples and their result."
+      },
+      {
+        "id": "ci",
+        "priority": "medium",
+        "state": "pass",
+        "title": "Automated tests",
+        "why": "A green check is the quickest sign that the code is cared for.",
+        "fix": "Add .github/workflows/ci.yml that runs your tests on every push, and its badge in the README."
+      },
+      {
+        "id": "active",
+        "priority": "medium",
+        "state": "pass",
+        "title": "Recent activity",
+        "why": "Many lists and visitors skip projects that look abandoned.",
+        "fix": "Push a real improvement before launching (last push: 0 days ago)."
+      },
+      {
+        "id": "demo",
+        "priority": "low",
+        "state": "pass",
+        "title": "Something to try without installing",
+        "why": "A link that opens in one click gets far more people to try it.",
+        "fix": "Publish a demo on GitHub Pages or itch.io and link it as \"Try it\" near the top."
+      },
+      {
+        "id": "animated",
+        "priority": "low",
+        "state": "pass",
+        "title": "The top image moves",
+        "why": "A short clip explains an interactive project better than a still.",
+        "fix": "Replace or complement the first image with a short GIF of the main action."
+      },
+      {
+        "id": "contributing",
+        "priority": "low",
+        "state": "pass",
+        "title": "CONTRIBUTING guide",
+        "why": "Visitors from a launch may want to help that same day.",
+        "fix": "Add CONTRIBUTING.md: how to run it, how to test it, what help you want."
+      },
+      {
+        "id": "good_first_issue",
+        "priority": "low",
+        "state": "pass",
+        "title": "Open \"good first issue\" issues",
+        "why": "GitHub shows them to people looking for a project to help.",
+        "fix": "Open two or three small, well explained issues with that label: gh issue create --repo JoelDin/repo-herald --label \"good first issue\""
+      },
+      {
+        "id": "issue_templates",
+        "priority": "low",
+        "state": "pass",
+        "title": "Issue templates",
+        "why": "Better bug reports in the busiest hours.",
+        "fix": "Add a bug report form in .github/ISSUE_TEMPLATE/bug_report.yml asking for version, system and steps."
+      }
+    ]
+  },
+  "picks": {
+    "community": [
+      {
+        "id": "show-hn",
+        "name": "Show HN",
+        "group": "community",
+        "platform": "hackernews",
+        "url": "https://news.ycombinator.com/showhn.html",
+        "status": "ready",
+        "score": 88,
+        "reasons": [
+          "Same kind of project: developer tool, command line tool."
+        ],
+        "missing": [],
+        "warnings": [
+          "Write the text yourself: machine-written text is not welcome."
+        ]
+      },
+      {
+        "id": "pycoders",
+        "name": "PyCoder's Weekly",
+        "group": "community",
+        "platform": "newsletter",
+        "url": "https://pycoders.com/submissions",
+        "status": "ready",
+        "score": 82,
+        "reasons": [
+          "Same kind of project: developer tool, command line tool.",
+          "Written in Python.",
+          "Authors can share their own work."
+        ],
+        "missing": [],
+        "warnings": []
+      },
+      {
+        "id": "r-sideproject",
+        "name": "r/SideProject",
+        "group": "community",
+        "platform": "reddit",
+        "url": "https://www.reddit.com/r/SideProject/",
+        "status": "ready",
+        "score": 67,
+        "reasons": [
+          "Any kind of project.",
+          "Authors can share their own work."
+        ],
+        "missing": [],
+        "warnings": []
+      },
+      {
+        "id": "r-commandline",
+        "name": "r/commandline",
+        "group": "community",
+        "platform": "reddit",
+        "url": "https://www.reddit.com/r/commandline/",
+        "status": "ready",
+        "score": 63,
+        "reasons": [
+          "Same kind of project: command line tool.",
+          "Shared topics: terminal, cli.",
+          "Authors can share their own work."
+        ],
+        "missing": [],
+        "warnings": [
+          "Low-quality or unreviewed AI-made projects are removed."
+        ]
+      },
+      {
+        "id": "r-github",
+        "name": "r/github",
+        "group": "community",
+        "platform": "reddit",
+        "url": "https://www.reddit.com/r/github/",
+        "status": "ready",
+        "score": 62,
+        "reasons": [
+          "Shared topics: github, open-source, readme."
+        ],
+        "missing": [],
+        "warnings": []
+      },
+      {
+        "id": "changelog",
+        "name": "Changelog News",
+        "group": "community",
+        "platform": "newsletter",
+        "url": "https://changelog.com/news/submit",
+        "status": "ready",
+        "score": 56,
+        "reasons": [
+          "Same kind of project: developer tool, command line tool.",
+          "Authors can share their own work."
+        ],
+        "missing": [],
+        "warnings": []
+      },
+      {
+        "id": "r-coolgithubprojects",
+        "name": "r/coolgithubprojects",
+        "group": "community",
+        "platform": "reddit",
+        "url": "https://www.reddit.com/r/coolgithubprojects/",
+        "status": "ready",
+        "score": 55,
+        "reasons": [
+          "Any kind of project."
+        ],
+        "missing": [],
+        "warnings": []
+      },
+      {
+        "id": "console-dev",
+        "name": "Console",
+        "group": "community",
+        "platform": "newsletter",
+        "url": "https://console.dev/selection-criteria",
+        "status": "ready",
+        "score": 50,
+        "reasons": [
+          "Same kind of project: developer tool.",
+          "Authors can share their own work."
+        ],
+        "missing": [],
+        "warnings": []
+      },
+      {
+        "id": "terminal-trove",
+        "name": "Terminal Trove",
+        "group": "community",
+        "platform": "directory",
+        "url": "https://terminaltrove.com/post/",
+        "status": "ready",
+        "score": 50,
+        "reasons": [
+          "Same kind of project: command line tool.",
+          "Authors can share their own work."
+        ],
+        "missing": [],
+        "warnings": []
+      },
+      {
+        "id": "r-indiehackers",
+        "name": "r/indiehackers",
+        "group": "community",
+        "platform": "reddit",
+        "url": "https://www.reddit.com/r/indiehackers/",
+        "status": "ready",
+        "score": 49,
+        "reasons": [
+          "Same kind of project: developer tool."
+        ],
+        "missing": [],
+        "warnings": []
+      }
+    ],
+    "list": [
+      {
+        "id": "list-python-applications",
+        "name": "awesome-python-applications",
+        "group": "list",
+        "platform": "awesome",
+        "url": "https://github.com/mahmoud/awesome-python-applications",
+        "status": "ready",
+        "score": 79,
+        "reasons": [
+          "Same kind of project: command line tool.",
+          "Written in Python."
+        ],
+        "missing": [],
+        "warnings": []
+      },
+      {
+        "id": "list-cli-apps-in-a-csv",
+        "name": "awesome-cli-apps-in-a-csv",
+        "group": "list",
+        "platform": "awesome",
+        "url": "https://github.com/toolleeo/awesome-cli-apps-in-a-csv",
+        "status": "ready",
+        "score": 51,
+        "reasons": [
+          "Same kind of project: command line tool."
+        ],
+        "missing": [],
+        "warnings": []
+      },
+      {
+        "id": "list-github",
+        "name": "awesome-github",
+        "group": "list",
+        "platform": "awesome",
+        "url": "https://github.com/phillipadsmith/awesome-github",
+        "status": "ready",
+        "score": 43,
+        "reasons": [
+          "Shared topics: github."
+        ],
+        "missing": [],
+        "warnings": []
+      }
+    ],
+    "channel": [
+      {
+        "id": "ch-pypi",
+        "name": "PyPI",
+        "group": "channel",
+        "platform": "channel",
+        "url": "https://packaging.python.org/en/latest/tutorials/packaging-projects/",
+        "status": "ready",
+        "score": 82,
+        "reasons": [
+          "Same kind of project: developer tool, command line tool.",
+          "Written in Python."
+        ],
+        "missing": [],
+        "warnings": []
+      },
+      {
+        "id": "ch-brew-tap",
+        "name": "Homebrew tap",
+        "group": "channel",
+        "platform": "channel",
+        "url": "https://docs.brew.sh/How-to-Create-and-Maintain-a-Tap",
+        "status": "ready",
+        "score": 56,
+        "reasons": [
+          "Same kind of project: developer tool, command line tool."
+        ],
+        "missing": [],
+        "warnings": []
+      },
+      {
+        "id": "ch-aur",
+        "name": "AUR",
+        "group": "channel",
+        "platform": "channel",
+        "url": "https://wiki.archlinux.org/title/AUR_submission_guidelines",
+        "status": "ready",
+        "score": 50,
+        "reasons": [
+          "Same kind of project: command line tool."
+        ],
+        "missing": [],
+        "warnings": []
+      }
+    ],
+    "later": [
+      {
+        "id": "r-opensource",
+        "name": "r/opensource",
+        "group": "community",
+        "platform": "reddit",
+        "url": "https://www.reddit.com/r/opensource/",
+        "status": "later",
+        "score": 59,
+        "reasons": [
+          "Any kind of project."
+        ],
+        "missing": [
+          "Needs a repository at least 365 days old (yours: 0).",
+          "Needs about 3 contributors (yours: 1)."
+        ],
+        "warnings": [
+          "Does not accept projects made with AI help."
+        ]
+      }
+    ],
+    "avoid": [
+      {
+        "id": "r-programming",
+        "name": "r/programming",
+        "group": "community",
+        "platform": "reddit",
+        "url": "https://www.reddit.com/r/programming/",
+        "status": "avoid",
+        "score": 38,
+        "reasons": [
+          "Any kind of project."
+        ],
+        "missing": [
+          "Does not accept project announcements."
+        ],
+        "warnings": []
+      }
+    ]
+  },
+  "plan": [
+    {
+      "id": "pycoders",
+      "name": "PyCoder's Weekly",
+      "group": "community",
+      "date": "2027-02-02",
+      "hour": 9,
+      "weekday": 1,
+      "source": ""
+    },
+    {
+      "id": "r-sideproject",
+      "name": "r/SideProject",
+      "group": "community",
+      "date": "2027-02-03",
+      "hour": 14,
+      "weekday": 2,
+      "source": ""
+    },
+    {
+      "id": "terminal-trove",
+      "name": "Terminal Trove",
+      "group": "community",
+      "date": "2027-02-04",
+      "hour": 9,
+      "weekday": 3,
+      "source": ""
+    },
+    {
+      "id": "show-hn",
+      "name": "Show HN",
+      "group": "community",
+      "date": "2027-02-07",
+      "hour": 17,
+      "weekday": 6,
+      "source": "showhn-data"
+    },
+    {
+      "id": "r-commandline",
+      "name": "r/commandline",
+      "group": "community",
+      "date": "2027-02-08",
+      "hour": 14,
+      "weekday": 0,
+      "source": ""
+    },
+    {
+      "id": "changelog",
+      "name": "Changelog News",
+      "group": "community",
+      "date": "2027-02-09",
+      "hour": 9,
+      "weekday": 1,
+      "source": ""
+    },
+    {
+      "id": "list-python-applications",
+      "name": "awesome-python-applications",
+      "group": "list",
+      "date": "2027-02-10",
+      "hour": 10,
+      "weekday": 2,
+      "source": ""
+    },
+    {
+      "id": "r-github",
+      "name": "r/github",
+      "group": "community",
+      "date": "2027-02-11",
+      "hour": 14,
+      "weekday": 3,
+      "source": ""
+    },
+    {
+      "id": "list-cli-apps-in-a-csv",
+      "name": "awesome-cli-apps-in-a-csv",
+      "group": "list",
+      "date": "2027-02-12",
+      "hour": 10,
+      "weekday": 4,
+      "source": ""
+    },
+    {
+      "id": "r-coolgithubprojects",
+      "name": "r/coolgithubprojects",
+      "group": "community",
+      "date": "2027-02-15",
+      "hour": 14,
+      "weekday": 0,
+      "source": ""
+    },
+    {
+      "id": "console-dev",
+      "name": "Console",
+      "group": "community",
+      "date": "2027-02-16",
+      "hour": 9,
+      "weekday": 1,
+      "source": ""
+    },
+    {
+      "id": "list-github",
+      "name": "awesome-github",
+      "group": "list",
+      "date": "2027-02-17",
+      "hour": 10,
+      "weekday": 2,
+      "source": ""
+    },
+    {
+      "id": "r-indiehackers",
+      "name": "r/indiehackers",
+      "group": "community",
+      "date": "2027-02-18",
+      "hour": 14,
+      "weekday": 3,
+      "source": ""
+    }
+  ],
+  "drafts": {
+    "show-hn": {
+      "title": "Show HN: repo-herald – Find where to announce your open source project",
+      "body": "Link: https://github.com/JoelDin/repo-herald\n\nHacker News does not accept generated or AI-edited text, so this is an outline, not a text to paste. Write the first comment yourself, in your own words, answering these points:\n\n1. Who you are and why you built it. Your notes: I publish small open source projects and never knew where to show them. Every community has different rules, and breaking one gets your post removed, so I put the rules in one place.\n2. How it works inside: one design decision that was hard and how you solved it.\n3. How it differs from what exists. Your notes: Lists of places to promote a project give you the same links for every project. This one reads your repository, picks the places that fit it, shows each rule with its source and date, and tells you where not to post.\n4. How to try it. Demo: https://joeldin.github.io/repo-herald/\n   Install: pipx install https://github.com/JoelDin/repo-herald/archive/refs/heads/main.zip\n   Source code: https://github.com/JoelDin/repo-herald\n5. What does not work yet.\n6. What feedback you want."
+    },
+    "pycoders": {
+      "title": "repo-herald: Find where to announce your open source project",
+      "body": "For: PyCoder's Weekly\nURL: https://github.com/JoelDin/repo-herald\nTitle: repo-herald: Find where to announce your open source project\n\nWhat is interesting about it:\nFinds where and how to announce an open source project: matching communities with their rules, a README check, drafts and a calendar. I publish small open source projects and never knew where to show them. Every community has different rules, and breaking one gets your post removed, so I put the rules in one place.\n\nWhy your readers may care:\nDevelopers who are about to show a project for the first time and do not want to spam. It is a first version with 110 places in it.\n\nI am the author. It is free and open source (MIT): https://github.com/JoelDin/repo-herald"
+    },
+    "r-sideproject": {
+      "title": "I built repo-herald: Find where to announce your open source project",
+      "body": "I publish small open source projects and never knew where to show them. Every community has different rules, and breaking one gets your post removed, so I put the rules in one place.\n\nrepo-herald: Finds where and how to announce an open source project: matching communities with their rules, a README check, drafts and a calendar.\n\n- Reads a public repository and ranks the communities, awesome lists and package channels that fit it.\n- Shows whether you may post your own work there, with the source and date of every rule.\n- Checks your README and repository first, with the exact fix for each point.\n- Writes a draft for each place and a calendar with one place per day.\n- Never posts, votes or comments. It runs in the browser or in the terminal.\n\nTry it without installing: https://joeldin.github.io/repo-herald/\n\nInstall it:\n\n    pipx install https://github.com/JoelDin/repo-herald/archive/refs/heads/main.zip\n\nSource code: https://github.com/JoelDin/repo-herald\n\nIt is free and open source (MIT). I am the author, so ask me anything.\n\nIf you have launched a side project like this, what would you do differently?"
+    },
+    "r-commandline": {
+      "title": "Find where to announce your open source project (repo-herald)",
+      "body": "Finds where and how to announce an open source project: matching communities with their rules, a README check, drafts and a calendar.\n\nI publish small open source projects and never knew where to show them. Every community has different rules, and breaking one gets your post removed, so I put the rules in one place.\n\nWhat it does today:\n\n- Reads a public repository and ranks the communities, awesome lists and package channels that fit it.\n- Shows whether you may post your own work there, with the source and date of every rule.\n- Checks your README and repository first, with the exact fix for each point.\n- Writes a draft for each place and a calendar with one place per day.\n- Never posts, votes or comments. It runs in the browser or in the terminal.\n\nTry it without installing: https://joeldin.github.io/repo-herald/\n\nInstall it:\n\n    pipx install https://github.com/JoelDin/repo-herald/archive/refs/heads/main.zip\n\nSource code: https://github.com/JoelDin/repo-herald\n\nI am the author and the licence is MIT. If anything looks wrong in your terminal, tell me which one you use.\n\n[Did you use AI tools? This community wants to know: say how in one line. If you did not, delete this.]"
+    },
+    "r-github": {
+      "title": "(comment in the dedicated thread) repo-herald",
+      "body": "**repo-herald**: Finds where and how to announce an open source project: matching communities with their rules, a README check, drafts and a calendar.\n\nI publish small open source projects and never knew where to show them. Every community has different rules, and breaking one gets your post removed, so I put the rules in one place.\n\nTry it without installing: https://joeldin.github.io/repo-herald/\n\nInstall it:\n\n    pipx install https://github.com/JoelDin/repo-herald/archive/refs/heads/main.zip\n\nSource code: https://github.com/JoelDin/repo-herald\n\nI am the author. What would you need from it before using it?"
+    },
+    "changelog": {
+      "title": "repo-herald: Find where to announce your open source project",
+      "body": "For: Changelog News\nURL: https://github.com/JoelDin/repo-herald\nTitle: repo-herald: Find where to announce your open source project\n\nWhat is interesting about it:\nFinds where and how to announce an open source project: matching communities with their rules, a README check, drafts and a calendar. I publish small open source projects and never knew where to show them. Every community has different rules, and breaking one gets your post removed, so I put the rules in one place.\n\nWhy your readers may care:\nDevelopers who are about to show a project for the first time and do not want to spam. It is a first version with 110 places in it.\n\nI am the author. It is free and open source (MIT): https://github.com/JoelDin/repo-herald"
+    },
+    "r-coolgithubprojects": {
+      "title": "I made repo-herald: Find where to announce your open source project",
+      "body": "Is the README clear enough to decide in a minute whether you want it?\n\nI ask because I made repo-herald: Finds where and how to announce an open source project: matching communities with their rules, a README check, drafts and a calendar.\n\nI publish small open source projects and never knew where to show them. Every community has different rules, and breaking one gets your post removed, so I put the rules in one place.\n\nTry it without installing: https://joeldin.github.io/repo-herald/\n\nInstall it:\n\n    pipx install https://github.com/JoelDin/repo-herald/archive/refs/heads/main.zip\n\nSource code: https://github.com/JoelDin/repo-herald\n\nThe main points:\n\n- Reads a public repository and ranks the communities, awesome lists and package channels that fit it.\n- Shows whether you may post your own work there, with the source and date of every rule.\n- Checks your README and repository first, with the exact fix for each point.\n- Writes a draft for each place and a calendar with one place per day.\n- Never posts, votes or comments. It runs in the browser or in the terminal.\n\nFree and open source (MIT)."
+    },
+    "console-dev": {
+      "title": "repo-herald: Find where to announce your open source project",
+      "body": "For: Console\nURL: https://github.com/JoelDin/repo-herald\nTitle: repo-herald: Find where to announce your open source project\n\nWhat is interesting about it:\nFinds where and how to announce an open source project: matching communities with their rules, a README check, drafts and a calendar. I publish small open source projects and never knew where to show them. Every community has different rules, and breaking one gets your post removed, so I put the rules in one place.\n\nWhy your readers may care:\nDevelopers who are about to show a project for the first time and do not want to spam. It is a first version with 110 places in it.\n\nI am the author. It is free and open source (MIT): https://github.com/JoelDin/repo-herald"
+    },
+    "terminal-trove": {
+      "title": "repo-herald",
+      "body": "Name: repo-herald\nURL: https://github.com/JoelDin/repo-herald\nTagline: Find where to announce your open source project\nSource code: https://github.com/JoelDin/repo-herald\nLanguage: Python\nLicence: MIT\n\nDescription:\nFinds where and how to announce an open source project: matching communities with their rules, a README check, drafts and a calendar.\n\nStandout features:\n- Reads a public repository and ranks the communities, awesome lists and package channels that fit it.\n- Shows whether you may post your own work there, with the source and date of every rule.\n- Checks your README and repository first, with the exact fix for each point.\n- Writes a draft for each place and a calendar with one place per day.\n- Never posts, votes or comments. It runs in the browser or in the terminal.\n\nWhat makes it different:\nLists of places to promote a project give you the same links for every project. This one reads your repository, picks the places that fit it, shows each rule with its source and date, and tells you where not to post.\n\nWho it is for:\nDevelopers who are about to show a project for the first time and do not want to spam. It is a first version with 110 places in it.\n\nPreview: a PNG and a GIF of the project in use."
+    },
+    "r-indiehackers": {
+      "title": "repo-herald, open source: Find where to announce your open source project",
+      "body": "I am the author of repo-herald. I publish small open source projects and never knew where to show them. Every community has different rules, and breaking one gets your post removed, so I put the rules in one place.\n\nTry it without installing: https://joeldin.github.io/repo-herald/\n\nInstall it:\n\n    pipx install https://github.com/JoelDin/repo-herald/archive/refs/heads/main.zip\n\nSource code: https://github.com/JoelDin/repo-herald\n\nIn one sentence: Finds where and how to announce an open source project: matching communities with their rules, a README check, drafts and a calendar.\n\n- Reads a public repository and ranks the communities, awesome lists and package channels that fit it.\n- Shows whether you may post your own work there, with the source and date of every rule.\n- Checks your README and repository first, with the exact fix for each point.\n- Writes a draft for each place and a calendar with one place per day.\n- Never posts, votes or comments. It runs in the browser or in the terminal.\n\nThe code is open (MIT). Who do you think would use this first?"
+    },
+    "list-python-applications": {
+      "title": "Add repo-herald",
+      "body": "This adds [repo-herald](https://github.com/JoelDin/repo-herald): Finds where and how to announce an open source project: matching communities with their rules, a README check, drafts and a calendar.\n\n**Why it fits this list:** Developers who are about to show a project for the first time and do not want to spam. It is a first version with 110 places in it.\n\n**How it differs from the entries already here:** Lists of places to promote a project give you the same links for every project. This one reads your repository, picks the places that fit it, shows each rule with its source and date, and tells you where not to post.\n\n- Source: https://github.com/JoelDin/repo-herald\n- Licence: MIT\n- I am the author of the project.\n- [ ] I read the contribution guidelines.\n- [ ] I checked that it is not already listed.",
+      "entry": {
+        "file": "projects.yaml",
+        "section": "",
+        "line": "repo-herald: Finds where and how to announce an open source project: matching communities with their rules, a README check, drafts and a calendar. https://github.com/JoelDin/repo-herald"
+      }
+    },
+    "list-cli-apps-in-a-csv": {
+      "title": "Add repo-herald",
+      "body": "This adds [repo-herald](https://github.com/JoelDin/repo-herald): Finds where and how to announce an open source project: matching communities with their rules, a README check, drafts and a calendar.\n\n**Why it fits this list:** Developers who are about to show a project for the first time and do not want to spam. It is a first version with 110 places in it.\n\n**How it differs from the entries already here:** Lists of places to promote a project give you the same links for every project. This one reads your repository, picks the places that fit it, shows each rule with its source and date, and tells you where not to post.\n\n- Source: https://github.com/JoelDin/repo-herald\n- Licence: MIT\n- I am the author of the project.\n- [ ] I read the contribution guidelines.\n- [ ] I checked that it is not already listed.",
+      "entry": {
+        "file": "data/apps.csv",
+        "section": "",
+        "line": "programming,repo-herald,https://joeldin.github.io/repo-herald/,https://github.com/JoelDin/repo-herald,\"Finds where and how to announce an open source project: matching communities with their rules, a README check, drafts and a calendar.\""
+      }
+    },
+    "list-github": {
+      "title": "Add repo-herald",
+      "body": "This adds [repo-herald](https://github.com/JoelDin/repo-herald): Finds where and how to announce an open source project: matching communities with their rules, a README check, drafts and a calendar.\n\n**Why it fits this list:** Developers who are about to show a project for the first time and do not want to spam. It is a first version with 110 places in it.\n\n**How it differs from the entries already here:** Lists of places to promote a project give you the same links for every project. This one reads your repository, picks the places that fit it, shows each rule with its source and date, and tells you where not to post.\n\n- Source: https://github.com/JoelDin/repo-herald\n- Licence: MIT\n- I am the author of the project.\n- [ ] I read the contribution guidelines.\n- [ ] I checked that it is not already listed.",
+      "entry": {
+        "file": "README.md",
+        "section": "",
+        "line": "- [repo-herald](https://github.com/JoelDin/repo-herald) - Finds where and how to announce an open source project: matching communities with their rules, a README check, drafts and a calendar."
+      }
+    }
+  },
+  "replies": [
+    {
+      "q": "Is this a spam tool?",
+      "a": "No. It cannot post anything. It limits you to one place per day, and tells you which communities do not want project posts."
+    },
+    {
+      "q": "Where does the data come from?",
+      "a": "From the pages listed in sources.json, each with the date it was checked. When I found no source, it says \"unknown\". Corrections are welcome."
+    },
+    {
+      "q": "Does it scrape Reddit?",
+      "a": "No. The data is a curated file. There is an optional mode that uses Reddit's official API with your own credentials."
+    },
+    {
+      "q": "Why does it exist twice, in Python and JavaScript?",
+      "a": "So the web version needs no server. 300 golden cases check that both write exactly the same files."
+    },
+    {
+      "q": "How is this different from what already exists?",
+      "a": "Lists of places to promote a project give you the same links for every project. This one reads your repository, picks the places that fit it, shows each rule with its source and date, and tells you where not to post."
+    },
+    {
+      "q": "Why did you make it?",
+      "a": "I publish small open source projects and never knew where to show them. Every community has different rules, and breaking one gets your post removed, so I put the rules in one place."
+    },
+    {
+      "q": "Is it ready to use?",
+      "a": "Developers who are about to show a project for the first time and do not want to spam. It is a first version with 110 places in it."
+    },
+    {
+      "q": "How do I try it?",
+      "a": "Demo: https://joeldin.github.io/repo-herald/\n   Install: pipx install https://github.com/JoelDin/repo-herald/archive/refs/heads/main.zip\n   Source code: https://github.com/JoelDin/repo-herald"
+    },
+    {
+      "q": "Why Python?",
+      "a": "[One honest sentence: what it made easy and what it made harder.]"
+    },
+    {
+      "q": "Does it collect any data?",
+      "a": "[Check the code before answering. Say exactly what it stores and which servers it contacts.]"
+    },
+    {
+      "q": "Did you use AI to build it?",
+      "a": "[Tell the truth, with detail: what you used it for and how you reviewed the result. Hiding it costs more than saying it.]"
+    },
+    {
+      "q": "It does not work on my machine.",
+      "a": "Thanks for trying it. Which system and version are you on, and what do you see? I will look at it today: https://github.com/JoelDin/repo-herald/issues"
+    },
+    {
+      "q": "Can you add X?",
+      "a": "Good idea. Would you open an issue describing how you would use it? https://github.com/JoelDin/repo-herald/issues"
+    },
+    {
+      "q": "Can I use it at work or modify it?",
+      "a": "Yes. It is under the MIT licence, so you can use, change and share it as long as you follow its terms."
+    },
+    {
+      "q": "This is pointless, or badly made.",
+      "a": "Thank the person for the part that is true, answer it with facts and stop there. Do not argue. If there is nothing true in it, do not answer."
+    }
+  ]
+}

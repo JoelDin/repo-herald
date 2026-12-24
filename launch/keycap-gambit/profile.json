@@ -1,0 +1,47 @@
+{
+  "tagline": "A typing roguelike for the terminal, with a touch-typing school, a keyboard workshop and 49 real switch sounds",
+  "short": "Balatro meets monkeytype in your terminal",
+  "why": "I wanted typing practice to feel like \"just one more run\", so I crossed a typing test with a roguelike deckbuilder.",
+  "audience": "People who like chasing a better typing speed, and roguelite players with a terminal. It is complete and playable from start to finish.",
+  "comparison": "monkeytype measures how fast you type. Here your speed is a multiplier inside a run with a shop, upgrades and bosses that change the rules.",
+  "highlights": [
+    "Every hand is a short text typed against the clock. Correct words score chips and your speed multiplies everything.",
+    "15 bosses change the rules: mirrored words, fog, capitals only, no backspace.",
+    "7 keyboards work as decks, and 6 switches go on the keys you choose.",
+    "A 22-lesson touch-typing course and plain speed tests, if you only want to practise.",
+    "49 real keyboard recordings, and no dependencies on Linux and macOS."
+  ],
+  "faq": [
+    {
+      "q": "Does it run on Windows?",
+      "a": "Yes, in Windows Terminal. The README has the exact install line."
+    },
+    {
+      "q": "Can I play in other languages?",
+      "a": "The interface is in 5 languages and you can type in 7."
+    },
+    {
+      "q": "Is it affiliated with Balatro or monkeytype?",
+      "a": "No. It is an independent project, inspired by both, with its own code and rules."
+    },
+    {
+      "q": "Does it collect any data?",
+      "a": "No. It has no accounts and no telemetry. Your progress is a file on your computer."
+    }
+  ],
+  "start": "2027-01-05",
+  "posts": {
+    "r-roguelites": {
+      "title": "I made a roguelite where your typing speed is the multiplier",
+      "body": "Keycap Gambit is a free roguelite that runs in the terminal. You play hands by typing short texts against the clock.\n\n- A run is 8 antes, each with a small blind, a big blind and a boss.\n- Correct words give chips, your gadgets and switches add mult, and your speed multiplies the total.\n- Between blinds there is a shop: 16 gadgets, 6 switches that you install on keys you choose, and manuals that level up your hands.\n- The 7 keyboards are the decks. Each one starts with a different perk.\n- 15 bosses change the rules: mirrored words, fog, capitals only, no backspace.\n\nThe GIF shows the first two blinds of a run.\n\nInstall it:\n\n    pipx install https://github.com/JoelDin/keycap-gambit/archive/refs/heads/main.zip\n\nSource code: https://github.com/JoelDin/keycap-gambit\n\nIt is free and open source (MIT), and I am the author. Which boss rule would you add?"
+    },
+    "lemmy-roguelikes": {
+      "title": "Keycap Gambit: a free roguelite for the terminal that you play by typing",
+      "body": "I made a roguelite for the terminal where every hand is a short text. You type it against the clock, and your speed multiplies the score.\n\nIt has 8 antes, 15 bosses that change the rules, a shop between blinds and 7 keyboards that work as decks. Runs are saved, even in the middle of a hand.\n\nIt is closer to a deckbuilder than to a traditional roguelike: there is no map and no tactical combat.\n\n    pipx install https://github.com/JoelDin/keycap-gambit/archive/refs/heads/main.zip\n\nSource code: https://github.com/JoelDin/keycap-gambit\n\nMIT licence. How long did your best run last, and what ended it?"
+    },
+    "r-learntyping": {
+      "title": "I made a free typing game for people who get bored of typing tests",
+      "body": "I like typing tests, but I stop after a few. So I made Keycap Gambit, a free game for the terminal where typing well is how you win.\n\nIf you are learning, there is a part without the game:\n\n- A 22-lesson touch-typing course that colours each key by the finger that presses it.\n- Speed tests by time or by number of words, with accuracy and consistency.\n- Endless texts in 7 languages.\n\nWhen you want a break, the roguelite uses the same skill: short texts, a target score and bosses that change the rules.\n\nIt needs a terminal and Python:\n\n    pipx install https://github.com/JoelDin/keycap-gambit/archive/refs/heads/main.zip\n\nSource code: https://github.com/JoelDin/keycap-gambit\n\nWhat do you miss in the typing trainers you use now?"
+    }
+  }
+}
