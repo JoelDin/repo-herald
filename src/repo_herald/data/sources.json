@@ -1,0 +1,92 @@
+{
+  "subriff": {
+    "title": "Subriff: 271 subreddits that allow self-promotion (sizes and rule summaries)",
+    "url": "https://subriff.com/subreddits-that-allow-self-promotion",
+    "published": "2026-10",
+    "checked": "2026-12-24"
+  },
+  "willitstay": {
+    "title": "Will it Stay: per-subreddit rules and activity",
+    "url": "https://willitstay.com/",
+    "published": "2026-11",
+    "checked": "2026-12-24"
+  },
+  "redship": {
+    "title": "RedShip: developer subreddits compared",
+    "url": "https://redship.io/best-subreddits/developers",
+    "published": "2026-11-20",
+    "checked": "2026-12-24"
+  },
+  "oneup": {
+    "title": "OneUp Today: 18 game subreddit rule sets checked",
+    "url": "https://oneup.today/blog/best-subreddits-to-promote-your-indie-game",
+    "published": "2026-12-12",
+    "checked": "2026-12-24"
+  },
+  "growreddit": {
+    "title": "GrowReddit: where 46 subreddits let you promote",
+    "url": "https://www.growreddit.com/blog/reddit-self-promotion-threads",
+    "published": "2026-10-21",
+    "checked": "2026-12-24"
+  },
+  "replyhey": {
+    "title": "ReplyHey: subreddit rules, r/commandline",
+    "url": "https://www.replyhey.com/subreddits/commandline",
+    "published": "2026-08-15",
+    "checked": "2026-12-24"
+  },
+  "threadotter": {
+    "title": "Thread Otter: subreddit rules, r/roguelites",
+    "url": "https://www.threadotter.com/subreddit-rules/roguelites",
+    "published": "2026",
+    "checked": "2026-12-24"
+  },
+  "linuxmag": {
+    "title": "Linux Magazine: r/opensource bans AI-assisted projects and adds new rules",
+    "url": "https://www.linux-magazine.com/Online/News/r-opensource-Bans-AI-Assisted-and-AI-Related-Projects",
+    "published": "2026-10-30",
+    "checked": "2026-12-24"
+  },
+  "showhn-data": {
+    "title": "Daniel King: Show HN by the numbers (188,085 posts)",
+    "url": "https://danfking.github.io/blog/2026/04/23/show-hn-by-the-numbers/",
+    "published": "2026-04-23",
+    "checked": "2026-12-24"
+  },
+  "hn-rules": {
+    "title": "Show HN guidelines and Hacker News guidelines",
+    "url": "https://news.ycombinator.com/showhn.html",
+    "published": "official",
+    "checked": "2026-12-24"
+  },
+  "lobsters": {
+    "title": "Lobsters: about page",
+    "url": "https://lobste.rs/about",
+    "published": "official",
+    "checked": "2026-12-24"
+  },
+  "lemmy-api": {
+    "title": "Public API of each Lemmy instance (community sidebar and counts)",
+    "url": "https://join-lemmy.org/docs/contributors/04-api.html",
+    "published": "official",
+    "checked": "2026-12-24"
+  },
+  "github-api": {
+    "title": "GitHub REST API (stars, last push) and the list's own contributing file",
+    "url": "https://docs.github.com/en/rest/repos/repos",
+    "published": "official",
+    "checked": "2026-12-24"
+  },
+  "site": {
+    "title": "The site's own submission page",
+    "url": "",
+    "published": "official",
+    "checked": "2026-12-24"
+  },
+  "unverified": {
+    "title": "Not verified: no readable source was found. Read the rules on the site before posting",
+    "url": "",
+    "published": "",
+    "checked": "2026-12-24"
+  }
+}
