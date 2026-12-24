@@ -95,6 +95,28 @@ def test_list(capsys):
     assert len(json.loads(capsys.readouterr().out)) >= 100
 
 
+def test_list_filters_by_kind_and_programming_language(capsys):
+    def listed(*args):
+        assert cli.main(["list", "--json", *args]) == 0
+        return json.loads(capsys.readouterr().out)
+
+    entries = listed()
+    games = [e for e in entries if "game" in e["kinds"]]
+    python = [e for e in entries if "Python" in e["languages"]]
+    assert listed("--kind", "game") == games
+    assert listed("--language", "python") == python
+    assert listed("--kind", "Game", "--language", "Python") == [e for e in games if e in python]
+    assert listed("--language", "nonexistent") == []
+    assert listed() == entries
+
+
+def test_list_filters_the_table_without_changing_the_report_language(capsys):
+    assert cli.main(["list", "--language", "Python", "--lang", "es"]) == 0
+    out = capsys.readouterr().out
+    assert "r/Python" in out and "Solo en un hilo" in out
+    assert "r/indiegames" not in out
+
+
 def http_error(code, **headers):
     return urllib.error.HTTPError("https://api.github.com/x", code, "", headers, io.BytesIO())
 

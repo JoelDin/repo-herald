@@ -34,6 +34,7 @@ repo-herald analyze OWNER/REPO                  # where to announce it, and what
 repo-herald audit OWNER/REPO                    # only the checklist
 repo-herald kit OWNER/REPO --out launch-kit/    # drafts, calendar and replies in a folder
 repo-herald list                                # the whole database
+repo-herald list --kind game --language Python  # places that list both game and Python
 ```
 
 | Option | What it does |
@@ -45,6 +46,7 @@ repo-herald list                                # the whole database
 | `--start DATE` | First launch day, such as `2027-01-12` |
 | `--ai-assisted` | Skips the places that do not accept projects made with AI help |
 | `--lang en\|es` | Language of the report. Drafts are always in English |
+| `--kind`, `--language` | Filter `list` by project kind or programming language. Matches ignore case and apply to both table and JSON output. |
 
 ### Your own words
 

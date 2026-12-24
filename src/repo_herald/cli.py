@@ -184,6 +184,10 @@ def build_parser() -> argparse.ArgumentParser:
         "--polish", action="store_true", help="edit the drafts with the Claude API (needs a key)"
     )
     list_cmd = commands.add_parser("list", help="show the community database")
+    list_cmd.add_argument("--kind", type=str.casefold, help="filter by project kind, e.g. game")
+    list_cmd.add_argument(
+        "--language", type=str.casefold, help="filter by programming language, e.g. Python"
+    )
     list_cmd.add_argument("--json", action="store_true", help="print JSON")
     list_cmd.add_argument("--lang", choices=("en", "es"), help="language of the report")
     return parser
@@ -321,6 +325,10 @@ def write_kit(files: dict[str, str], out: str, force: bool) -> Path:
 
 def run_list(args: argparse.Namespace, console: Console, lang: str) -> None:
     entries = knowledge()["communities"]
+    if args.kind is not None:
+        entries = [e for e in entries if args.kind in map(str.casefold, e["kinds"])]
+    if args.language is not None:
+        entries = [e for e in entries if args.language in map(str.casefold, e["languages"])]
     if args.json:
         print(json.dumps(entries, ensure_ascii=False, indent=2))
         return
