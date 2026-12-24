@@ -1,0 +1,48 @@
+{
+  "kind_threshold": 4,
+  "kinds": {
+    "game": {"topics": ["game", "games", "roguelike", "roguelite", "arcade", "indie-game", "typing-game", "terminal-game", "cli-game", "platformer", "puzzle-game", "endless-runner", "space-invaders", "python-game"], "words": ["roguelike", "roguelite", "gameplay", "video game", "arcade game", "terminal game"], "files": ["project.godot"]},
+    "webgame": {"topics": ["browser-game", "webgl-game", "html5-game", "web-game"], "words": ["browser game"], "all": ["game", "homepage"]},
+    "tui": {"topics": ["tui", "ncurses", "curses", "textual", "ratatui", "bubbletea", "terminal-ui", "terminal-game"], "words": ["tui", "terminal ui", "curses", "in your terminal", "terminal menu"], "files": []},
+    "cli": {"topics": ["cli", "command-line", "command-line-tool", "terminal", "cli-app", "shell", "bash"], "words": ["cli", "command line", "command-line", "terminal"], "files": []},
+    "library": {"topics": ["library", "framework", "sdk", "package", "python-library", "npm-package", "crate"], "words": ["library", "sdk"], "files": []},
+    "devtool": {"topics": ["developer-tools", "devtools", "linter", "formatter", "testing", "github-api", "git", "maintainers", "open-source", "build-tool", "debugger"], "words": ["developer", "developers", "maintainers", "repository", "open source project"], "files": []},
+    "webapp": {"topics": ["web-app", "webapp", "pwa", "github-pages", "website", "react", "vue", "svelte", "web"], "words": ["web app", "webapp", "in your browser", "website"], "files": ["index.html"]},
+    "selfhosted": {"topics": ["self-hosted", "selfhosted", "homelab", "docker-compose"], "words": ["self-hosted", "self hosted", "docker compose"], "files": ["docker-compose.yml", "docker-compose.yaml", "compose.yaml", "compose.yml"]},
+    "desktop": {"topics": ["desktop-app", "electron", "gtk", "qt", "tauri", "pygame", "gui"], "words": ["desktop app", "installer"], "files": []},
+    "mobile": {"topics": ["android", "ios", "flutter", "react-native", "mobile-app"], "words": ["android app", "ios app"], "files": []},
+    "extension": {"topics": ["chrome-extension", "browser-extension", "firefox-addon", "webextension"], "words": ["browser extension", "chrome extension"], "files": []},
+    "hardware": {"topics": ["esp32", "esp8266", "arduino", "raspberry-pi", "electronics", "pcb", "embedded", "iot", "esp32-s3", "maker"], "words": ["esp32", "arduino", "raspberry pi"], "files": ["platformio.ini"]},
+    "smarthome": {"topics": ["home-assistant", "smart-home", "home-automation", "esphome", "homeassistant"], "words": ["home assistant", "smart home"], "files": []},
+    "linuxconf": {"topics": ["linux", "systemd", "grub", "dotfiles", "hyprland", "wayland", "fedora", "archlinux", "bootloader"], "words": ["linux desktop", "systemd", "grub"], "files": []},
+    "devops": {"topics": ["devops", "sysadmin", "ansible", "infrastructure", "monitoring", "fleet-management", "kubernetes"], "words": ["servers", "sysadmin", "devops"], "files": []},
+    "ai": {"topics": ["machine-learning", "deep-learning", "llm", "computer-vision", "pytorch", "yolo", "nlp"], "words": ["machine learning", "computer vision", "language model"], "files": []},
+    "data": {"topics": ["data-science", "etl", "database", "visualization", "analytics", "data-engineering"], "words": ["dataset", "data pipeline"], "files": []},
+    "education": {"topics": ["education", "learning", "tutorial", "typing-practice", "touch-typing"], "words": ["course", "lessons"], "files": []}
+  },
+  "generic_keywords": ["linux", "github", "terminal", "cli", "javascript", "docker", "web"],
+  "points": {"base_kind": 30, "extra_kind": 6, "extra_kind_max": 12, "language": 26, "topic": 11, "focus": 20, "generic_topic": 4, "text": 4, "keywords_max": 34, "relevance_max": 74},
+  "policy_points": {"open": 18, "conditions": 12, "thread": 9, "ask": 6, "unclear": 4, "no": 0},
+  "reach_steps": [[1000000, 8], [100000, 7], [10000, 5], [1000, 3], [0, 1]],
+  "reach_unknown": 2,
+  "min_score": 32,
+  "dangling": ["and", "or", "the", "a", "an", "for", "with", "of", "to", "in", "on", "your", "from", "by", "that"],
+  "limits": {"community": 10, "list": 6, "channel": 6},
+  "audit_points": {"high": 10, "medium": 5, "low": 2},
+  "schedule": {
+    "reddit_gap_days": 3,
+    "list_gap_days": 2,
+    "quiet": [["12-20", "01-04"]],
+    "default_lead_days": 7,
+    "slots": {
+      "reddit": {"days": [0, 1, 2, 3], "hour": 14},
+      "hackernews": {"days": [6], "hour": 17},
+      "lemmy": {"days": [0, 1, 2, 3, 4, 5, 6], "hour": 17},
+      "lobsters": {"days": [1, 2, 3], "hour": 14},
+      "newsletter": {"days": [0, 1], "hour": 9},
+      "directory": {"days": [0, 1, 2, 3, 4], "hour": 9},
+      "forum": {"days": [0, 1, 2, 3], "hour": 16},
+      "awesome": {"days": [0, 1, 2, 3, 4], "hour": 10}
+    }
+  }
+}

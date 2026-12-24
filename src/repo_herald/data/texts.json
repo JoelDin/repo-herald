@@ -1,0 +1,246 @@
+{
+  "kinds": {
+    "game": {"en": "game", "es": "juego"},
+    "webgame": {"en": "browser game", "es": "juego de navegador"},
+    "tui": {"en": "terminal interface", "es": "interfaz de terminal"},
+    "cli": {"en": "command line tool", "es": "herramienta de terminal"},
+    "library": {"en": "library", "es": "biblioteca"},
+    "devtool": {"en": "developer tool", "es": "herramienta para desarrolladores"},
+    "webapp": {"en": "web app", "es": "app web"},
+    "selfhosted": {"en": "self-hosted software", "es": "software autoalojado"},
+    "desktop": {"en": "desktop app", "es": "app de escritorio"},
+    "mobile": {"en": "mobile app", "es": "app móvil"},
+    "extension": {"en": "browser extension", "es": "extensión de navegador"},
+    "hardware": {"en": "hardware project", "es": "proyecto de hardware"},
+    "smarthome": {"en": "smart home project", "es": "proyecto de domótica"},
+    "linuxconf": {"en": "Linux project", "es": "proyecto para Linux"},
+    "devops": {"en": "sysadmin tool", "es": "herramienta de administración"},
+    "ai": {"en": "machine learning project", "es": "proyecto de aprendizaje automático"},
+    "data": {"en": "data project", "es": "proyecto de datos"},
+    "education": {"en": "learning project", "es": "proyecto educativo"}
+  },
+  "policy": {
+    "open": {"en": "Your own work is welcome", "es": "Admite trabajo propio"},
+    "conditions": {"en": "Allowed with conditions", "es": "Permitido con condiciones"},
+    "thread": {"en": "Only in a dedicated thread", "es": "Solo en un hilo concreto"},
+    "ask": {"en": "Ask the moderators first", "es": "Pregunta antes a los moderadores"},
+    "unclear": {"en": "Rules unclear: check first", "es": "Normas poco claras: míralas antes"},
+    "no": {"en": "No project announcements", "es": "No admite anuncios de proyectos"}
+  },
+  "ai": {
+    "banned": {"en": "Does not accept projects made with AI help.", "es": "No acepta proyectos hechos con ayuda de IA."},
+    "banned_assets": {"en": "Does not accept generative AI content.", "es": "No acepta contenido de IA generativa."},
+    "disclose": {"en": "You must say if you used AI.", "es": "Hay que decir si has usado IA."},
+    "reviewed": {"en": "Low-quality or unreviewed AI-made projects are removed.", "es": "Borran los proyectos hechos con IA sin revisar o de baja calidad."},
+    "own_words": {"en": "Write the text yourself: machine-written text is not welcome.", "es": "Escribe el texto tú: no quieren textos escritos por una máquina."}
+  },
+  "reasons": {
+    "kind": {"en": "It is about your kind of project: {items}.", "es": "Trata de tu tipo de proyecto: {items}."},
+    "language": {"en": "Your project is written in {items}.", "es": "Tu proyecto está escrito en {items}."},
+    "topics": {"en": "It shares your topics: {items}.", "es": "Comparte tus temas: {items}."},
+    "general": {"en": "It accepts projects of any kind.", "es": "Acepta proyectos de cualquier tipo."},
+    "open": {"en": "It exists to show your own work.", "es": "Existe para enseñar trabajo propio."}
+  },
+  "gates": {
+    "min_age_days": {"en": "Needs a repository at least {need} days old (yours: {have}).", "es": "Pide un repositorio de al menos {need} días (el tuyo: {have})."},
+    "min_stars": {"en": "Needs at least {need} stars (yours: {have}).", "es": "Pide al menos {need} estrellas (el tuyo: {have})."},
+    "min_contributors": {"en": "Needs about {need} contributors (yours: {have}).", "es": "Pide unos {need} colaboradores (el tuyo: {have})."},
+    "needs_release": {"en": "Needs a published release.", "es": "Pide una versión publicada (release)."},
+    "needs_license": {"en": "Needs an open source licence.", "es": "Pide una licencia libre."},
+    "no_ai": {"en": "Does not accept projects made with AI help.", "es": "No acepta proyectos hechos con ayuda de IA."},
+    "policy_no": {"en": "Does not accept project announcements.", "es": "No acepta anuncios de proyectos."}
+  },
+  "audit": {
+    "image_top": {
+      "title": {"en": "GIF or screenshot at the top of the README", "es": "GIF o captura al principio del README"},
+      "why": {"en": "Most visitors decide in a few seconds, before reading.", "es": "Casi todos deciden en pocos segundos, antes de leer."},
+      "fix": {"en": "Record 10 to 20 seconds of real use (VHS for terminals, a screen recorder for apps), keep it under 5 MB, save it as docs/demo.gif and add this right under the title: ![{name} in action](docs/demo.gif)", "es": "Graba entre 10 y 20 segundos de uso real (VHS para terminal, un grabador de pantalla para apps), que pese menos de 5 MB, guárdalo en docs/demo.gif y añade esto bajo el título: ![{name} in action](docs/demo.gif)"}
+    },
+    "animated": {
+      "title": {"en": "The top image moves", "es": "La imagen principal tiene movimiento"},
+      "why": {"en": "A short clip explains an interactive project better than a still.", "es": "Un clip corto explica mejor un proyecto interactivo que una imagen fija."},
+      "fix": {"en": "Replace or complement the first image with a short GIF of the main action.", "es": "Cambia o acompaña la primera imagen con un GIF corto de la acción principal."}
+    },
+    "tagline": {
+      "title": {"en": "One-sentence description", "es": "Descripción de una frase"},
+      "why": {"en": "It is the text shown in search results, link previews and lists.", "es": "Es el texto que sale en búsquedas, vistas previas y listas."},
+      "fix": {"en": "Say what it does and for whom, in 20 to 200 characters: gh repo edit {full_name} --description \"...\"", "es": "Di qué hace y para quién, entre 20 y 200 caracteres: gh repo edit {full_name} --description \"...\""}
+    },
+    "install": {
+      "title": {"en": "One-line install", "es": "Instalación en una línea"},
+      "why": {"en": "Every extra step loses people who were ready to try it.", "es": "Cada paso de más pierde a gente que ya quería probarlo."},
+      "fix": {"en": "Put one copy-and-paste command in a code block near the top, for example: {install_example}", "es": "Pon un comando para copiar y pegar en un bloque de código cerca del principio, por ejemplo: {install_example}"}
+    },
+    "license": {
+      "title": {"en": "Open source licence", "es": "Licencia libre"},
+      "why": {"en": "Without a licence nobody may legally reuse it, and many lists reject it.", "es": "Sin licencia nadie puede reutilizarlo legalmente y muchas listas lo rechazan."},
+      "fix": {"en": "Add a LICENSE file: on GitHub, Add file, Create new file, name it LICENSE and choose a template (MIT is the simplest).", "es": "Añade un fichero LICENSE: en GitHub, Add file, Create new file, llámalo LICENSE y elige una plantilla (MIT es la más simple)."}
+    },
+    "topics": {
+      "title": {"en": "At least 5 topics", "es": "Al menos 5 topics"},
+      "why": {"en": "Topics are how people browse GitHub, and they feed this tool too.", "es": "Con los topics la gente explora GitHub, y también los usa esta herramienta."},
+      "fix": {"en": "Add more topics, for example: gh repo edit {full_name} --add-topic {topic_ideas}", "es": "Añade más topics, por ejemplo: gh repo edit {full_name} --add-topic {topic_ideas}"}
+    },
+    "homepage": {
+      "title": {"en": "Website field", "es": "Campo Website"},
+      "why": {"en": "It is the first link next to the code, visible on every page of the repository.", "es": "Es el primer enlace junto al código, visible en todo el repositorio."},
+      "fix": {"en": "Point it to a demo, the documentation or the package page: gh repo edit {full_name} --homepage \"https://...\"", "es": "Apúntalo a una demo, la documentación o la página del paquete: gh repo edit {full_name} --homepage \"https://...\""}
+    },
+    "demo": {
+      "title": {"en": "Something to try without installing", "es": "Algo que probar sin instalar"},
+      "why": {"en": "A link that opens in one click gets far more people to try it.", "es": "Un enlace que se abre con un clic consigue que lo pruebe mucha más gente."},
+      "fix": {"en": "Publish a demo on GitHub Pages or itch.io and link it as \"Try it\" near the top.", "es": "Publica una demo en GitHub Pages o itch.io y enlázala como \"Try it\" cerca del principio."}
+    },
+    "release": {
+      "title": {"en": "A published release", "es": "Una versión publicada"},
+      "why": {"en": "It shows the project is ready to use, and packagers need a fixed version.", "es": "Demuestra que está listo para usar, y quien empaqueta necesita una versión fija."},
+      "fix": {"en": "Tag and publish one: gh release create v1.0.0 --repo {full_name} --generate-notes", "es": "Crea la etiqueta y publícala: gh release create v1.0.0 --repo {full_name} --generate-notes"}
+    },
+    "usage": {
+      "title": {"en": "Usage section with examples", "es": "Sección de uso con ejemplos"},
+      "why": {"en": "People want to see the first real command or step.", "es": "La gente quiere ver el primer comando o paso real."},
+      "fix": {"en": "Add a \"Usage\" heading with two or three real examples and their result.", "es": "Añade un apartado \"Usage\" con dos o tres ejemplos reales y su resultado."}
+    },
+    "ci": {
+      "title": {"en": "Automated tests", "es": "Pruebas automáticas"},
+      "why": {"en": "A green check is the quickest sign that the code is cared for.", "es": "Una marca verde es la señal más rápida de que el código está cuidado."},
+      "fix": {"en": "Add .github/workflows/ci.yml that runs your tests on every push, and its badge in the README.", "es": "Añade .github/workflows/ci.yml con tus pruebas en cada push y su insignia en el README."}
+    },
+    "contributing": {
+      "title": {"en": "CONTRIBUTING guide", "es": "Guía CONTRIBUTING"},
+      "why": {"en": "Visitors from a launch may want to help that same day.", "es": "Quien llega por un lanzamiento puede querer ayudar ese mismo día."},
+      "fix": {"en": "Add CONTRIBUTING.md: how to run it, how to test it, what help you want.", "es": "Añade CONTRIBUTING.md: cómo ejecutarlo, cómo probarlo y qué ayuda buscas."}
+    },
+    "good_first_issue": {
+      "title": {"en": "Open \"good first issue\" issues", "es": "Issues abiertas con \"good first issue\""},
+      "why": {"en": "GitHub shows them to people looking for a project to help.", "es": "GitHub las enseña a quien busca un proyecto en el que ayudar."},
+      "fix": {"en": "Open two or three small, well explained issues with that label: gh issue create --repo {full_name} --label \"good first issue\"", "es": "Abre dos o tres issues pequeñas y bien explicadas con esa etiqueta: gh issue create --repo {full_name} --label \"good first issue\""}
+    },
+    "issue_templates": {
+      "title": {"en": "Issue templates", "es": "Plantillas de issues"},
+      "why": {"en": "Better bug reports in the busiest hours.", "es": "Mejores informes de errores en las horas de más visitas."},
+      "fix": {"en": "Add a bug report form in .github/ISSUE_TEMPLATE/bug_report.yml asking for version, system and steps.", "es": "Añade un formulario en .github/ISSUE_TEMPLATE/bug_report.yml que pida versión, sistema y pasos."}
+    },
+    "active": {
+      "title": {"en": "Recent activity", "es": "Actividad reciente"},
+      "why": {"en": "Many lists and visitors skip projects that look abandoned.", "es": "Muchas listas y visitantes descartan proyectos que parecen abandonados."},
+      "fix": {"en": "Push a real improvement before launching (last push: {pushed_days} days ago).", "es": "Sube una mejora real antes de lanzar (último push: hace {pushed_days} días)."}
+    },
+    "social_preview": {
+      "title": {"en": "Social preview image", "es": "Imagen de vista previa social"},
+      "why": {"en": "It is the picture shown when someone shares the link. The public API does not tell whether you have one.", "es": "Es la imagen que sale al compartir el enlace. La API pública no dice si la tienes."},
+      "fix": {"en": "Check it by hand: Settings, General, Social preview. Upload a 1280 by 640 image.", "es": "Compruébalo a mano: Settings, General, Social preview. Sube una imagen de 1280 por 640."}
+    }
+  },
+  "missing": {
+    "why": {"en": "[Why did you build it? One or two sentences, in your own words.]"},
+    "audience": {"en": "[Who is it for? Is it finished, or an early version?]"},
+    "comparison": {"en": "[Name one or two alternatives and say honestly how yours differs.]"}
+  },
+  "leads": {
+    "plain": {"title": "{name}: {short}", "ask": "What would you need from it before using it?"},
+    "story": {"title": "I built {name}: {short}", "ask": "If you have launched something similar, what would you do differently?"},
+    "terminal": {"title": "{name}: {short}", "ask": "If anything looks wrong in your terminal, tell me which one you use."},
+    "python": {"title": "{name}: {short}", "ask": "Feedback on the code is as welcome as feedback on the tool."},
+    "game": {"title": "{name}: {short}", "ask": "What made you stop playing? That is the feedback I need most."},
+    "roguelite": {"title": "I made a roguelite: {short}", "ask": "Which synergy or boss rule would you add?"},
+    "typing": {"title": "{name}: {short}", "ask": "What do you miss in the typing trainers you use now?"},
+    "keyboard": {"title": "{name}: {short}", "ask": "How close does it get to the real thing on your board?"},
+    "web": {"title": "{name}: {short}", "ask": "If something breaks, tell me your browser and screen size."},
+    "selfhost": {"title": "{name}: {short}", "ask": "What would stop you from running it at home?"},
+    "linux": {"title": "{name}: {short}", "ask": "Which distribution do you use, and did it work there?"},
+    "hardware": {"title": "{name}: {short}", "ask": "What would you change in the build?"}
+  },
+  "drafts": {
+    "reddit": {"body": "{why}\n\n{name}: {tagline}.\n\n{features}\n\n{try}\n\nIt is free and open source ({license}). I am the author, so ask me anything.\n\n{ask}"},
+    "game": {"body": "{tagline}.\n\n{why}\n\n{features}\n\n{try}\n\nIt is free and open source. I am the author and I am here to answer.\n\n{ask}"},
+    "python": {"title": "(comment in the showcase thread) {name}: {short}", "body": "**{name}**: {tagline}.\n\n**What My Project Does**\n\n{features}\n\n**Target Audience**\n\n{audience}\n\n**Comparison**\n\n{comparison}\n\n**Source code:** {repo_url}\n\n{try}"},
+    "thread": {"title": "(comment in the dedicated thread) {name}", "body": "**{name}**: {tagline}.\n\n{why}\n\n{try}\n\nI am the author. {ask}"},
+    "linkpost": {"title": "{short}", "body": "Link: {best_url}\n\nFirst comment:\n\nI am the author. {why}\n\n{ask}"},
+    "show_hn": {"title": "Show HN: {name} – {short}", "body": "Link: {best_url}\n\nHacker News does not accept generated or AI-edited text, so this is an outline, not a text to paste. Write the first comment yourself, in your own words, answering these points:\n\n1. Who you are and why you built it. Your notes: {why}\n2. How it works inside: one design decision that was hard and how you solved it.\n3. How it differs from what exists. Your notes: {comparison}\n4. How to try it. {try_plain}\n5. What does not work yet.\n6. What feedback you want."},
+    "directory": {"title": "{name}", "body": "Name: {name}\nURL: {best_url}\nTagline: {short}\nSource code: {repo_url}\nLanguage: {language}\nLicence: {license}\n\nDescription:\n{tagline}.\n\nStandout features:\n{features}\n\nWhat makes it different:\n{comparison}\n\nWho it is for:\n{audience}\n\nPreview: a PNG and a GIF of the project in use."},
+    "newsletter": {"title": "{name}: {short}", "body": "URL: {best_url}\nTitle: {name}: {short}\n\nWhat is interesting about it:\n{tagline}. {why}\n\nI am the author. It is free and open source ({license}): {repo_url}"},
+    "pr": {"title": "Add {name}", "body": "This adds [{name}]({best_url}): {tagline}.\n\n**Why it fits this list:** {audience}\n\n**How it differs from the entries already here:** {comparison}\n\n- Source: {repo_url}\n- Licence: {license}\n- I am the author of the project.\n- [ ] I read the contribution guidelines.\n- [ ] I checked that it is not already listed."},
+    "channel": {"title": "{name}", "body": "{note}"}
+  },
+  "faq": [
+    {"id": "different", "q": "How is this different from what already exists?", "a": "{comparison}"},
+    {"id": "why", "q": "Why did you make it?", "a": "{why}"},
+    {"id": "who", "q": "Is it ready to use?", "a": "{audience}"},
+    {"id": "install", "q": "How do I try it?", "a": "{try_plain}"},
+    {"id": "language", "q": "Why {language}?", "a": "[One honest sentence: what it made easy and what it made harder.]"},
+    {"id": "data", "q": "Does it collect any data?", "a": "[Check the code before answering. Say exactly what it stores and which servers it contacts.]"},
+    {"id": "ai", "q": "Did you use AI to build it?", "a": "[Tell the truth, with detail: what you used it for and how you reviewed the result. Hiding it costs more than saying it.]"},
+    {"id": "bug", "q": "It does not work on my machine.", "a": "Thanks for trying it. Which system and version are you on, and what do you see? I will look at it today: {repo_url}/issues"},
+    {"id": "feature", "q": "Can you add X?", "a": "Good idea. Would you open an issue describing how you would use it? {repo_url}/issues"},
+    {"id": "license", "q": "Can I use it at work or modify it?", "a": "{license_answer}"},
+    {"id": "critic", "q": "This is pointless, or badly made.", "a": "Thank the person for the part that is true, answer it with facts and stop there. Do not argue. If there is nothing true in it, do not answer."}
+  ],
+  "kit": {
+    "readme_title": {"en": "Launch kit for {name}", "es": "Kit de lanzamiento de {name}"},
+    "intro": {"en": "Prepared with repo-herald on {date}. Nothing has been published: you review, edit and post everything yourself.", "es": "Preparado con repo-herald el {date}. No se ha publicado nada: tú revisas, editas y publicas todo."},
+    "placeholders": {"en": "Texts in [square brackets] are for you to complete. Rewrite every post in your own voice before publishing.", "es": "Los textos entre [corchetes] son para que los completes. Reescribe cada post con tus palabras antes de publicarlo."},
+    "order": {"en": "Suggested order", "es": "Orden recomendado"},
+    "files": {"en": "What is in this folder", "es": "Qué hay en esta carpeta"},
+    "f_audit": {"en": "what to fix before launching", "es": "qué arreglar antes de lanzar"},
+    "f_reco": {"en": "where to post and why, with sources", "es": "dónde publicar y por qué, con fuentes"},
+    "f_calendar": {"en": "one place per day, with times", "es": "un sitio por día, con horas"},
+    "f_ics": {"en": "the same calendar for your calendar app", "es": "el mismo calendario para tu app de calendario"},
+    "f_faq": {"en": "prepared replies", "es": "respuestas preparadas"},
+    "f_posts": {"en": "one draft per community", "es": "un borrador por comunidad"},
+    "f_lists": {"en": "one pull request per awesome list", "es": "un pull request por lista awesome"},
+    "f_channels": {"en": "where to distribute it", "es": "dónde distribuirlo"},
+    "rules_title": {"en": "House rules", "es": "Reglas básicas"},
+    "rules": {"en": "- One place per day. Never the same text in several places.\n- Never ask for stars or votes, and never trade them.\n- Say that you are the author.\n- Read the rules on the site the day you post: they change.\n- Stay for the first two or three hours and answer every question.", "es": "- Un sitio por día. Nunca el mismo texto en varios sitios.\n- Nunca pidas estrellas ni votos, ni los intercambies.\n- Di que eres el autor.\n- Lee las normas del sitio el día que publiques: cambian.\n- Quédate las primeras dos o tres horas y responde a todo."},
+    "audit_title": {"en": "Pre-launch audit: {score}/100", "es": "Auditoría previa: {score}/100"},
+    "todo": {"en": "To do", "es": "Por hacer"},
+    "done": {"en": "Done", "es": "Hecho"},
+    "manual": {"en": "Check by hand", "es": "Comprobar a mano"},
+    "high": {"en": "High", "es": "Alta"},
+    "medium": {"en": "Medium", "es": "Media"},
+    "low": {"en": "Low", "es": "Baja"},
+    "fix": {"en": "How to fix it", "es": "Cómo arreglarlo"},
+    "reco_title": {"en": "Where to announce {name}", "es": "Dónde anunciar {name}"},
+    "communities": {"en": "Communities", "es": "Comunidades"},
+    "lists": {"en": "Awesome lists", "es": "Listas awesome"},
+    "channels": {"en": "Distribution channels", "es": "Canales de distribución"},
+    "later": {"en": "Not yet", "es": "Todavía no"},
+    "avoid": {"en": "Better not", "es": "Mejor no"},
+    "size": {"en": "Size", "es": "Tamaño"},
+    "unknown": {"en": "not verified", "es": "sin verificar"},
+    "rules_label": {"en": "Rules", "es": "Normas"},
+    "tone": {"en": "Tone", "es": "Tono"},
+    "format": {"en": "Best format", "es": "Mejor formato"},
+    "source": {"en": "Source", "es": "Fuente"},
+    "fit": {"en": "fit", "es": "encaje"},
+    "calendar_title": {"en": "Launch calendar", "es": "Calendario de lanzamiento"},
+    "calendar_note": {"en": "Times are in UTC. One place per day, three days between Reddit posts. The hours are a rule of thumb (daytime in both Europe and America) unless a source is given.", "es": "Horas en UTC. Un sitio por día y tres días entre posts de Reddit. Las horas son orientativas (de día en Europa y América) salvo que se indique una fuente."},
+    "blocked_note": {"en": "Before the first date, fix the high priority points of the audit: {items}.", "es": "Antes de la primera fecha, arregla los puntos de prioridad alta de la auditoría: {items}."},
+    "faq_title": {"en": "Prepared replies", "es": "Respuestas preparadas"},
+    "faq_note": {"en": "Starting points, not scripts. Adapt each answer to the person asking.", "es": "Puntos de partida, no guiones. Adapta cada respuesta a quien pregunta."},
+    "post_title": {"en": "Title", "es": "Título"},
+    "post_body": {"en": "Text", "es": "Texto"},
+    "post_when": {"en": "When", "es": "Cuándo"},
+    "post_where": {"en": "Where", "es": "Dónde"},
+    "flair": {"en": "Flair", "es": "Flair"},
+    "entry": {"en": "Line to add", "es": "Línea que añadir"},
+    "file": {"en": "File", "es": "Fichero"},
+    "section": {"en": "Section", "es": "Sección"},
+    "pr": {"en": "Pull request", "es": "Pull request"},
+    "none": {"en": "Nothing here.", "es": "Nada por aquí."}
+  },
+  "formats": {
+    "gif": {"en": "short GIF", "es": "GIF corto"},
+    "video": {"en": "short video or GIF uploaded to the site", "es": "vídeo corto o GIF subido al propio sitio"},
+    "image": {"en": "photo or screenshot", "es": "foto o captura"},
+    "text": {"en": "text post", "es": "post de texto"},
+    "link": {"en": "link post", "es": "post de enlace"},
+    "form": {"en": "submission form", "es": "formulario de envío"},
+    "pr": {"en": "pull request", "es": "pull request"},
+    "package": {"en": "package", "es": "paquete"}
+  },
+  "weekdays": {
+    "en": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+    "es": ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]
+  }
+}
